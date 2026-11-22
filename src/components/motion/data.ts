@@ -6,11 +6,12 @@ export const INSTAGRAM = "https://www.instagram.com/hrvt.7/";
 export const CALL = `mailto:${EMAIL}?subject=${encodeURIComponent("Free 15-min call — SaaS product video")}`;
 export const DISCOVERY = `mailto:${EMAIL}?subject=${encodeURIComponent("Discovery call — SaaS product video")}`;
 
-/** The three pieces, in the order they sit on the hero reel (30 s each). */
+/** The main pieces. The first three sit on the hero reel in this order (30 s each). */
 export const WORK = [
   { id: "orlo", name: "Orlo", len: "30s", what: "scheduling product video", line: "Time, arranged.", bg: "#efe8ff", ink: "#1a1530", acc: "#6f4dff" },
   { id: "mirra", name: "Mirra", len: "30s", what: "AI support inbox explainer", line: "Support at the speed of now.", bg: "#0a0a0a", ink: "#f4f4f0", acc: "#c8ff2e" },
   { id: "halden", name: "Halden", len: "30s", what: "runway forecasting product video", line: "Know your runway.", bg: "#f1ede4", ink: "#161613", acc: "#ff4a1c" },
+  { id: "aurea", name: "Aurea", len: "30s", what: "treasury software launch video", line: "Treasury, composed.", bg: "#070708", ink: "#f4f1ea", acc: "#d8b36a", concept: true },
 ] as const;
 
 /** Vertical 9:16 cuts, 15 s each. */

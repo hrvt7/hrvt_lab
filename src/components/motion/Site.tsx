@@ -6,9 +6,13 @@ import { PlayheadCursor, UiSound } from "./Extras";
 import { EditView } from "./EditView";
 import { Calc } from "./Calc";
 import { Case } from "./Case";
+import { Field } from "./Field";
+import { LOGO } from "./logo";
 import { CALL, DISCOVERY, EMAIL, INSTAGRAM, PHONE, PHONE_TEL, WHATSAPP, VERT, FAQ, GET, PRICES, SECTIONS, SERVICES, STEPS, WHO, WHY, WORK, tc } from "./data";
 
 const KF = [150, 450, 750, 1050], KY = [300, 220, 128, 60];
+const KEYS = ["only", "clarity", "complex", "reliable", "sell"];
+const CAPS = ["problem → solution → result", "one interaction, in focus", "the launch moment", "16:9 → 1:1 → 9:16"];
 const CURVE = "M0 318C60 318 90 300 150 300C260 300 330 232 450 220C570 208 640 140 750 128C870 115 930 60 1050 60C1110 60 1150 48 1200 40";
 
 /** Splits a heading into words that sit in fixed-width boxes, so the width axis can animate without re-wrapping the line. */
@@ -40,6 +44,7 @@ export function Site() {
   const [faq, setFaq] = useState(0);
   const [sound, setSound] = useState<string | null>(null);
   const [edit, setEdit] = useState<string | null>(null);
+  const [svc, setSvc] = useState(0);
 
   useEffect(() => {
     const el = root.current!, reduced = prefersReduced(), mobile = matchMedia("(max-width: 820px)").matches;
@@ -58,6 +63,10 @@ export function Site() {
       else { v.pause(); if (!v.muted) { v.muted = true; setSound(null); } }
     }), { threshold: 0.35 });
     vids.forEach((v) => vio.observe(v));
+    // while a piece of work fills the screen, everything around it holds still
+    const held = new Set<Element>();
+    const hio = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? held.add(e.target) : held.delete(e.target))); el.classList.toggle("hold", held.size > 0); }, { threshold: 0.6 });
+    el.querySelectorAll(".work-frame").forEach((n) => hio.observe(n));
 
     let ctx: gsap.Context | null = null;
     const off = onReady(() => {
@@ -102,13 +111,8 @@ export function Site() {
           gsap.fromTo(w.querySelector(".work-name"), { xPercent: -6 }, { xPercent: 4, ease: "none", scrollTrigger: { trigger: w, start: "top bottom", end: "bottom top", scrub: 0.6 } });
         });
 
-        // vertical cuts: the three phones rise into a fanned row; the 15 s strip under them fills as they arrive
-        const vert = el.querySelector<HTMLElement>(".vert");
-        if (vert && !reduced) {
-          const ph = vert.querySelectorAll(".phone");
-          gsap.fromTo(ph, { yPercent: 28, rotate: (i: number) => [-9, 0, 9][i], opacity: 0 }, { yPercent: 0, rotate: (i: number) => (mobile ? 0 : [-4, 0, 4][i]), opacity: 1, ease: "none", stagger: 0.08,
-            scrollTrigger: { trigger: vert, start: "top 85%", end: "top 25%", scrub: 0.6 } });
-        }
+        // services: staging, one service has the stage at a time
+        if (!mobile) ScrollTrigger.create({ trigger: el.querySelector(".svc-track"), start: "top top", end: "bottom bottom", onUpdate: (s) => setSvc(Math.min(3, Math.floor(s.progress * 4))) });
 
         // process: the scroll draws the curve and carries the value across its keyframes
         const pr = el.querySelector<HTMLElement>(".process")!, path = pr.querySelector<SVGPathElement>(".curve")!, dot = pr.querySelector<HTMLElement>(".pdot")!, graph = pr.querySelector<SVGSVGElement>(".graph")!;
@@ -121,21 +125,19 @@ export function Site() {
         };
         if (reduced) setP(1); else { setP(0); ScrollTrigger.create({ trigger: pr.querySelector(".graph-wrap"), start: "top 78%", end: "bottom 45%", scrub: 0.6, onUpdate: (s) => setP(s.progress) }); }
 
-        // why: the render queue
-        gsap.utils.toArray<HTMLElement>(".job").forEach((j, i) => {
-          const pct = j.querySelector<HTMLElement>(".job-pct")!, o = { v: 0 };
-          const done = () => { j.classList.add("done"); pct.textContent = "Done"; };
-          if (reduced) { j.style.setProperty("--jp", "1"); return done(); }
-          ScrollTrigger.create({ trigger: j, start: "top 86%", once: true, onEnter: () => {
-            j.classList.add("run");
-            gsap.to(o, { v: 100, duration: 1.1 + i * 0.12, delay: i * 0.08, ease: "power2.inOut", onUpdate: () => { pct.textContent = "Rendering"; j.style.setProperty("--jp", (o.v / 100).toFixed(3)); }, onComplete: done });
-          } });
+        // why: exaggeration, the one word of each reason stretches as its line crosses the middle of the screen
+        gsap.utils.toArray<HTMLElement>(".xg").forEach((li) => {
+          if (reduced) return void li.style.setProperty("--x", "0.6");
+          ScrollTrigger.create({ trigger: li, start: "top 88%", end: "bottom 12%", scrub: 0.4, onUpdate: (s) => li.style.setProperty("--x", Math.sin(s.progress * Math.PI).toFixed(3)) });
         });
+
+        // end: the wordmark comes to rest
+        if (!reduced) gsap.fromTo(".end-logo path", { x: (i: number) => 140 + i * i * 170 + i * 120 }, { x: 0, ease: "none", stagger: 0.06, scrollTrigger: { trigger: ".end", start: "top 95%", end: "top 30%", scrub: 0.6 } });
       }, el);
       requestAnimationFrame(() => ScrollTrigger.refresh());
     });
 
-    return () => { off(); ctx?.revert(); vio.disconnect(); removeEventListener("resize", onResize); };
+    return () => { off(); ctx?.revert(); vio.disconnect(); hio.disconnect(); removeEventListener("resize", onResize); };
   }, []);
 
   const toggleSound = (id: string) => {
@@ -146,6 +148,7 @@ export function Site() {
 
   return (
     <div className="mo" ref={root} lang="en">
+      <Field />
       <nav className="nav" aria-label="Main">
         <a href="#top" className="nav-logo" aria-label="HRVT — SaaS motion design"><i aria-hidden /><span>Motion</span></a>
         <div className="nav-links">
@@ -159,22 +162,33 @@ export function Site() {
       <main>
         <Hero />
 
-        {/* 02 — What I do: the services are layers in a comp, each with its own little loop */}
-        <section className="sec services" id="services">
-          <div className="sec-head">
-            <p className="tag"><i />What I do</p>
-            <h2 className="h2 kin">I specialize in polished, modern motion design for <em>SaaS.</em></h2>
+        {/* 02 — What I do: staging. One service has the stage, the others step back */}
+        <section className="services" id="services">
+          <div className="svc-track">
+            <div className="svc-pin">
+              <div className="svc-head">
+                <p className="tag"><i />What I do<b className="pr">Staging</b></p>
+                <h2 className="h2 kin">I specialize in polished, modern motion design for <em>SaaS.</em></h2>
+              </div>
+              <ol className="svc">
+                {SERVICES.map((s, i) => (
+                  <li key={s.k} className={svc === i ? "on" : ""}>
+                    <h3 className="svc-name" style={{ gridRow: i + 2 }}><span className="mono">0{i + 1}</span><b>{s.name}{"note" in s && <small> ({s.note})</small>}</b></h3>
+                    <div className="svc-scene" aria-hidden>
+                      <div className={`sc sc-${s.k}`}>
+                        {s.k === "story" && <><i /><b /><b /><b /><u /><span>Problem</span><span>Solution</span><span>Result</span></>}
+                        {s.k === "ui" && <><div className="ui-card"><i /><i /><i /><b><u /></b></div><em>Saved</em><svg viewBox="0 0 24 24"><path d="M4 2l15 9-7 1.6L9.5 20z" fill="currentColor" /></svg></>}
+                        {s.k === "launch" && <><i /><i /><i /><b /><em>Now live</em></>}
+                        {s.k === "cut" && <><b /><span>16:9</span><span>1:1</span><span>9:16</span></>}
+                      </div>
+                      <span className="svc-cap mono">{CAPS[i]}</span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
-          <ol className="layers">
-            {SERVICES.map((s, i) => (
-              <li className="layer" key={s.k} data-in style={{ ["--i" as string]: i }}>
-                <span className="layer-n mono">L{i + 1}</span>
-                <h3 className="layer-name">{s.name}{"note" in s && <small> ({s.note})</small>}</h3>
-                <div className="layer-bar" aria-hidden data-l={["problem → solution → result", "one interaction, in focus", "the launch moment", "16:9 → 1:1 → 9:16"][i]}><div className={`loop loop-${s.k}`}><i /><i /><i /><i /></div></div>
-              </li>
-            ))}
-          </ol>
-          <div className="get" data-in>
+          <div className="sec get" data-in>
             <p className="get-t mono">What you get</p>
             <ul>{GET.map((g, i) => <li key={i} style={{ ["--i" as string]: i }}><b aria-hidden />{g}</li>)}</ul>
           </div>
@@ -199,7 +213,7 @@ export function Site() {
             </div>
           </div>
           <div className="who-copy">
-            <p className="tag"><i />Who this is for</p>
+            <p className="tag"><i />Who this is for<b className="pr">Anticipation</b></p>
             <h2 className="h2 kin">I work best <em>with:</em></h2>
             <ul className="who-list">{WHO.map((w, i) => <li className="who-li" key={i}><span className="mono">0{i + 1}</span>{w}</li>)}</ul>
             <p className="who-end" data-fade>If your product involves complex workflows, AI features, dashboards, or multi-step processes — <b>this is exactly what I do.</b></p>
@@ -208,7 +222,7 @@ export function Site() {
 
         {/* 04 — Selected work: each piece takes over the page in its own colours */}
         <div id="work">
-          <div className="sec work-head"><p className="tag"><i />Selected work</p><h2 className="h2 kin">Three products, thirty seconds <em>each.</em></h2></div>
+          <div className="sec work-head"><p className="tag"><i />Selected work<b className="pr">Slow in, slow out</b></p><h2 className="h2 kin">Four products, thirty seconds <em>each.</em></h2></div>
           {WORK.map((w, i) => (
             <section className="work" key={w.id} style={{ ["--bg" as string]: w.bg, ["--ink" as string]: w.ink, ["--acc" as string]: w.acc }}>
               <p className="work-name" aria-hidden>{w.name}</p>
@@ -216,8 +230,8 @@ export function Site() {
                 <video data-id={w.id} muted loop playsInline preload="none" poster={`/motion/${w.id}.webp`} aria-label={`${w.name} — ${w.len} ${w.what}`} />
               </div>
               <div className="work-meta">
-                <span className="mono">0{i + 1} / 03</span>
-                <h3>{w.name} <span>— {w.len} {w.what}</span></h3>
+                <span className="mono">0{i + 1} / 0{WORK.length}</span>
+                <h3>{w.name} <span>— {w.len} {w.what}</span>{"concept" in w && <em className="chip mono">Concept piece</em>}</h3>
                 <button type="button" className="snd snd-e" onClick={() => { setEdit(edit === w.id ? null : w.id); setTimeout(() => ScrollTrigger.refresh(), 750); }} aria-expanded={edit === w.id} aria-controls={`edit-${w.id}`} data-track="show_edit">
                   <b aria-hidden />{edit === w.id ? "Hide the edit" : "Show the edit"}
                 </button>
@@ -230,10 +244,10 @@ export function Site() {
           ))}
           <section className="vert" aria-labelledby="vert-h">
             <div className="vert-head">
-              <p className="tag"><i />Vertical cuts · 9:16</p>
+              <p className="tag"><i />Vertical cuts · 9:16<b className="pr">Squash &amp; stretch</b></p>
               <h2 className="h2 kin" id="vert-h">Fifteen seconds, made for the <em>feed.</em></h2>
             </div>
-            <div className="phones">
+            <div className="phones" data-in>
               {VERT.map((v, i) => (
                 <figure className="phone" key={v.id} style={{ ["--acc" as string]: v.acc }}>
                   <div className="phone-body">
@@ -258,7 +272,7 @@ export function Site() {
 
         {/* 05 — How it works: four keyframes on one easing curve */}
         <section className="sec process" id="process">
-          <div className="sec-head"><p className="tag"><i />How it works</p><h2 className="h2 kin">Four keyframes from first call to final <em>file.</em></h2></div>
+          <div className="sec-head"><p className="tag"><i />How it works<b className="pr">Follow-through</b></p><h2 className="h2 kin">Four keyframes from first call to final <em>file.</em></h2></div>
           <div className="graph-wrap">
             <svg className="graph" viewBox="0 0 1200 360" preserveAspectRatio="none" aria-hidden>
               {[60, 128, 220, 300].map((y) => <line key={y} x1="0" x2="1200" y1={y} y2={y} className="gl" />)}
@@ -277,17 +291,15 @@ export function Site() {
 
         {/* 06 — Why work with me: a render queue */}
         <section className="sec why" id="why">
-          <div className="sec-head"><p className="tag"><i />Why work with me</p><h2 className="h2 kin">Five reasons, rendered in <em>order.</em></h2></div>
-          <ul className="queue">
-            {WHY.map((w, i) => (
-              <li className="job" key={i}><span className="job-n mono">{String(i + 1).padStart(2, "0")}</span><p>{w}</p><span className="job-pct mono">Queued</span><i className="job-bar" aria-hidden /></li>
-            ))}
+          <div className="sec-head"><p className="tag"><i />Why work with me<b className="pr">Exaggeration</b></p><h2 className="h2 kin">Five reasons, one word <em>each.</em></h2></div>
+          <ul className="xgs">
+            {WHY.map((w, i) => <li className="xg" key={i}><span className="mono">0{i + 1}</span><b className="xg-w" aria-hidden>{KEYS[i]}</b><p>{w}</p></li>)}
           </ul>
         </section>
 
         {/* 07 — Pricing: clips on a 60-second timeline, drawn to scale */}
         <section className="sec pricing" id="pricing">
-          <div className="sec-head"><p className="tag"><i />Pricing</p><h2 className="h2 kin">Drag the clip. See the starting <em>price.</em></h2></div>
+          <div className="sec-head"><p className="tag"><i />Pricing<b className="pr">Timing</b></p><h2 className="h2 kin">Drag the clip. See the starting <em>price.</em></h2></div>
           <Calc />
           <dl className="price-list" data-fade>
             {PRICES.map((p) => <div key={p.name}><dt>{p.name}{"sub" in p && <small> ({p.sub})</small>}</dt><dd>{p.from.toLowerCase()} <b>{p.price}</b></dd></div>)}
@@ -316,7 +328,8 @@ export function Site() {
 
         {/* 09 — Final CTA: the end of the timeline */}
         <section className="sec end" id="contact">
-          <p className="tag"><i />Out point</p>
+          <div className="end-logo" aria-hidden><svg viewBox="0 0 492 100">{LOGO.map((d, i) => <path key={i} d={d} />)}</svg></div>
+          <p className="tag"><i />Out point<b className="pr">Ease-out</b></p>
           <h2 className="h-end kin">Ready to make your product easier to <em>understand?</em></h2>
           <p className="lede">Let’s create a video that clearly shows what your product does — and why it matters.</p>
           <a className="btn btn-main btn-big" href={DISCOVERY} data-track="call_end"><span>Book a free discovery call</span><b aria-hidden>→</b></a>
