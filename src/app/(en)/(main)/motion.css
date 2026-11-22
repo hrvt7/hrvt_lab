@@ -551,3 +551,11 @@ html.mo-lock, html.mo-lock body { overflow:hidden !important; height:100%; overs
   .mo .xg { grid-template-columns:30px 1fr; gap:.2rem .6rem; } .mo .xg-w { grid-column:2; font-size:11.5vw; } .mo .xg p { grid-column:2; }
 }
 @media (prefers-reduced-motion:reduce) { .mo .sc *, .mo .phones.in .phone, .mo .who-li.lit { animation:none !important; } .mo .who-li { transform:none; } .js .mo .phones:not(.in) .phone { opacity:1; } }
+
+/* logo film intro (first visit of the session) */
+.mo .h-film { display:none; position:fixed; inset:0; z-index:69; background:#0b0a0d; pointer-events:none; }
+.mo .h-film video { position:absolute; display:block; object-fit:fill; max-width:none; max-height:none; }
+.js .mo.intro-go .intro-skip { display:none; }
+.js .mo.film-on:not(.intro-done) .h-film { display:block; }
+.mo.intro-done .h-film { display:none; }
+.mo .intro-skip { z-index:71; }
