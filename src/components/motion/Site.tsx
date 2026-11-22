@@ -2,6 +2,10 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, onReady, prefersReduced } from "@/lib/gsap";
 import { Hero } from "./Hero";
+import { PlayheadCursor, UiSound } from "./Extras";
+import { EditView } from "./EditView";
+import { Calc } from "./Calc";
+import { Case } from "./Case";
 import { CALL, DISCOVERY, EMAIL, INSTAGRAM, PHONE, PHONE_TEL, WHATSAPP, VERT, FAQ, GET, PRICES, SECTIONS, SERVICES, STEPS, WHO, WHY, WORK, tc } from "./data";
 
 const KF = [150, 450, 750, 1050], KY = [300, 220, 128, 60];
@@ -35,6 +39,7 @@ export function Site() {
   const root = useRef<HTMLDivElement>(null);
   const [faq, setFaq] = useState(0);
   const [sound, setSound] = useState<string | null>(null);
+  const [edit, setEdit] = useState<string | null>(null);
 
   useEffect(() => {
     const el = root.current!, reduced = prefersReduced(), mobile = matchMedia("(max-width: 820px)").matches;
@@ -130,12 +135,7 @@ export function Site() {
       requestAnimationFrame(() => ScrollTrigger.refresh());
     });
 
-    // pricing: a playhead follows the cursor across the three clips
-    const pt = el.querySelector<HTMLElement>(".price-tl")!, ptc = pt.querySelector<HTMLElement>(".price-ph span")!;
-    const pm = (e: PointerEvent) => { const r = pt.getBoundingClientRect(), x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); pt.style.setProperty("--mx", x.toFixed(4)); ptc.textContent = tc(x * 60); };
-    pt.addEventListener("pointermove", pm);
-
-    return () => { off(); ctx?.revert(); vio.disconnect(); removeEventListener("resize", onResize); pt.removeEventListener("pointermove", pm); };
+    return () => { off(); ctx?.revert(); vio.disconnect(); removeEventListener("resize", onResize); };
   }, []);
 
   const toggleSound = (id: string) => {
@@ -152,6 +152,7 @@ export function Site() {
           <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
         </div>
         <span className="nav-tc mono" aria-hidden>00:00</span>
+        <UiSound />
         <a href={CALL} className="nav-cta" data-track="call_nav">Book a call</a>
       </nav>
 
@@ -217,10 +218,14 @@ export function Site() {
               <div className="work-meta">
                 <span className="mono">0{i + 1} / 03</span>
                 <h3>{w.name} <span>— {w.len} {w.what}</span></h3>
+                <button type="button" className="snd snd-e" onClick={() => { setEdit(edit === w.id ? null : w.id); setTimeout(() => ScrollTrigger.refresh(), 750); }} aria-expanded={edit === w.id} aria-controls={`edit-${w.id}`} data-track="show_edit">
+                  <b aria-hidden />{edit === w.id ? "Hide the edit" : "Show the edit"}
+                </button>
                 <button type="button" className="snd" onClick={() => toggleSound(w.id)} aria-pressed={sound === w.id}>
                   <i aria-hidden />{sound === w.id ? "Mute" : "Play with sound"}
                 </button>
               </div>
+              <EditView id={w.id} open={edit === w.id} />
             </section>
           ))}
           <section className="vert" aria-labelledby="vert-h">
@@ -248,6 +253,8 @@ export function Site() {
             </div>
           </section>
         </div>
+
+        <Case />
 
         {/* 05 — How it works: four keyframes on one easing curve */}
         <section className="sec process" id="process">
@@ -280,20 +287,11 @@ export function Site() {
 
         {/* 07 — Pricing: clips on a 60-second timeline, drawn to scale */}
         <section className="sec pricing" id="pricing">
-          <div className="sec-head"><p className="tag"><i />Pricing</p><h2 className="h2 kin">Clear starting prices. Fixed quote up <em>front.</em></h2></div>
-          <div className="price-tl">
-            <div className="price-ruler mono" aria-hidden>{[0, 15, 30, 45, 60].map((s) => <span key={s} style={{ left: `${(s / 60) * 100}%` }}>{s}s</span>)}</div>
-            <div className="price-ph" aria-hidden><span className="mono">00:00</span></div>
-            {PRICES.map((p, i) => (
-              <article className="price" key={p.name} data-in style={{ ["--w" as string]: `${(p.span / 60) * 100}%`, ["--i" as string]: i }}>
-                <div className="price-clip" aria-hidden>{Array.from({ length: p.cuts }, (_, k) => <i key={k}>{p.cuts > 1 ? `cut ${k + 1}` : `${p.span}s`}</i>)}</div>
-                <div className="price-txt">
-                  <h3>{p.name}{"sub" in p && <small> ({p.sub})</small>}</h3>
-                  <p><span>{p.from}</span> <b>{p.price}</b>{"range" in p && <em className="price-range">{p.range}</em>}</p>
-                </div>
-              </article>
-            ))}
-          </div>
+          <div className="sec-head"><p className="tag"><i />Pricing</p><h2 className="h2 kin">Drag the clip. See the starting <em>price.</em></h2></div>
+          <Calc />
+          <dl className="price-list" data-fade>
+            {PRICES.map((p) => <div key={p.name}><dt>{p.name}{"sub" in p && <small> ({p.sub})</small>}</dt><dd>{p.from.toLowerCase()} <b>{p.price}</b></dd></div>)}
+          </dl>
           <p className="price-turn" data-fade><b>Typical turnaround: 10–18 days</b> depending on complexity.</p>
           <p className="price-note" data-fade>Final price depends on complexity, number of scenes, and revision rounds. <b>Every project starts with a clear fixed quote.</b></p>
         </section>
@@ -333,6 +331,7 @@ export function Site() {
         <p className="foot-links"><a href={INSTAGRAM} target="_blank" rel="noopener" data-track="instagram">Instagram</a><a href={WHATSAPP} target="_blank" rel="noopener" data-track="whatsapp">WhatsApp</a><a href={`mailto:${EMAIL}`} data-track="email">Email</a><a href={`tel:${PHONE_TEL}`}>{PHONE}</a></p>
       </footer>
 
+      <PlayheadCursor />
       <div className="scrub">
         <div className="scrub-tl">
           {SECTIONS.map(([id, label]) => <a key={id} href={`#${id}`}><span>{label}</span></a>)}

@@ -72,7 +72,7 @@ export const FAQ = [
 ] as const;
 
 export const SECTIONS = [
-  ["top", "Reel"], ["services", "Services"], ["for", "Fit"], ["work", "Work"], ["process", "Process"], ["why", "Why"], ["pricing", "Pricing"], ["faq", "FAQ"], ["contact", "Contact"],
+  ["top", "Reel"], ["services", "Services"], ["for", "Fit"], ["work", "Work"], ["case", "Case"], ["process", "Process"], ["why", "Why"], ["pricing", "Pricing"], ["faq", "FAQ"], ["contact", "Contact"],
 ] as const;
 
 export const tc = (s: number) => {
