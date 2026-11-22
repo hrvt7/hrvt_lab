@@ -595,3 +595,19 @@ html.mo-lock, html.mo-lock body { overflow:hidden !important; height:100%; overs
   .mo .curve-sec { grid-template-columns:1fr; } .mo .curve-play { grid-template-columns:1fr; } .mo .curve-svg { max-width:300px; justify-self:center; } .mo .curve-word { font-size:17cqw; }
   .mo .work-stage { width:calc(100% + var(--m) * 2); } .mo .work-stage .work-frame { width:100%; }
 }
+
+/* mobile QA pass: readable minimums, 44px targets, nothing cut */
+@media (max-width:820px) {
+  .mo .curve-word { font-size:14cqw; }
+  .mo .xg-w { font-size:min(10vw,3.4rem); }
+  .mo .pr { font-size:.66rem; } .mo .chip { font-size:.66rem !important; }
+  .mo .svc-cap { font-size:.66rem !important; } .mo .sc-story > span, .mo .sc-ui > em, .mo .sc-launch > em { font-size:.68rem; }
+  .mo .case-f figcaption { font-size:.62rem !important; } .mo .h-bar button i { font-size:.68rem; } .mo .pitch-for { font-size:.68rem !important; }
+  .mo .calc-ruler { height:46px; } .mo .calc-ruler button { height:44px; top:-6px; } .mo .calc-tl { padding-top:56px; background-position:38px 46px; }
+  .mo .calc-clip i { width:34px; }
+  .mo .nav-snd { min-width:44px; justify-content:center; }
+  .mo .foot-links a { min-width:44px; justify-content:center; }
+  .mo .pitch-price a { display:inline-flex; align-items:center; min-height:44px; }
+}
+.mo .nav-cta { white-space:nowrap; }
+@media (max-width:380px) { .mo .nav-tc { display:none; } .mo .nav-snd { margin-left:auto; } .mo .nav-cta { padding:0 .9rem; font-size:.84rem; } .mo .nav { gap:.4rem; } }
