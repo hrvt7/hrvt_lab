@@ -7,6 +7,8 @@ import { EditView } from "./EditView";
 import { Calc } from "./Calc";
 import { Case } from "./Case";
 import { Field } from "./Field";
+import { Curve } from "./Curve";
+import { Magnet, Ambilight } from "./Feel";
 import { LOGO } from "./logo";
 import { CALL, DISCOVERY, EMAIL, INSTAGRAM, PHONE, PHONE_TEL, WHATSAPP, VERT, FAQ, GET, PRICES, SECTIONS, SERVICES, STEPS, WHO, WHY, WORK, tc } from "./data";
 
@@ -104,9 +106,15 @@ export function Site() {
         gsap.utils.toArray<HTMLElement>(".who-li").forEach((li, i) => ScrollTrigger.create({ trigger: li, start: mobile ? "top 72%" : "top 62%",
           onEnter: () => { who.classList.add(`on${i + 1}`); li.classList.add("lit"); }, onLeaveBack: () => { who.classList.remove(`on${i + 1}`); li.classList.remove("lit"); } }));
 
-        // work: the frame opens from a timeline clip to the full picture
-        if (!reduced) gsap.utils.toArray<HTMLElement>(".work").forEach((w) => {
-          gsap.fromTo(w.querySelector(".work-frame"), { clipPath: "inset(16% 12% 16% 12% round 22px)", scale: 0.94 }, { clipPath: "inset(0% 0% 0% 0% round 22px)", scale: 1, ease: "none",
+        // work: match cut. The outgoing piece folds away as the next one unfolds from the opposite angle, and the page colour crosses between the two brands
+        const box = el.querySelector<HTMLElement>(".works")!, ws = gsap.utils.toArray<HTMLElement>(".work");
+        ws.forEach((w, i) => {
+          if (i > 0) gsap.fromTo(box, { "--bg": WORK[i - 1].bg, "--ink": WORK[i - 1].ink }, { "--bg": WORK[i].bg, "--ink": WORK[i].ink, ease: "none", immediateRender: false, scrollTrigger: { trigger: w, start: "top 80%", end: "top 30%", scrub: true } });
+          if (reduced) return;
+          const st = w.querySelector(".work-stage"), R = mobile ? 3 : 7;
+          if (i < ws.length - 1) gsap.fromTo(st, { scale: 1, rotate: 0, yPercent: 0 }, { scale: 0.62, rotate: -R, yPercent: -14, ease: "power1.in", immediateRender: false, scrollTrigger: { trigger: w, start: "bottom 80%", end: "bottom 20%", scrub: 0.5 } });
+          gsap.fromTo(st, { scale: i ? 0.62 : 0.94, rotate: i ? R : 0, yPercent: i ? 14 : 0 }, { scale: 1, rotate: 0, yPercent: 0, ease: "power2.out", scrollTrigger: { trigger: w, start: "top 92%", end: "top 28%", scrub: 0.5 } });
+          gsap.fromTo(w.querySelector(".work-frame"), { clipPath: "inset(16% 12% 16% 12% round 22px)" }, { clipPath: "inset(0% 0% 0% 0% round 22px)", ease: "none",
             scrollTrigger: { trigger: w, start: "top 92%", end: "top 28%", scrub: 0.5 } });
           gsap.fromTo(w.querySelector(".work-name"), { xPercent: -6 }, { xPercent: 4, ease: "none", scrollTrigger: { trigger: w, start: "top bottom", end: "bottom top", scrub: 0.6 } });
         });
@@ -161,6 +169,7 @@ export function Site() {
 
       <main>
         <Hero />
+        <Curve />
 
         {/* 02 — What I do: staging. One service has the stage, the others step back */}
         <section className="services" id="services">
@@ -223,11 +232,15 @@ export function Site() {
         {/* 04 — Selected work: each piece takes over the page in its own colours */}
         <div id="work">
           <div className="sec work-head"><p className="tag"><i />Selected work<b className="pr">Slow in, slow out</b></p><h2 className="h2 kin">Four products, thirty seconds <em>each.</em></h2></div>
+          <div className="works" style={{ ["--bg" as string]: WORK[0].bg, ["--ink" as string]: WORK[0].ink }}>
           {WORK.map((w, i) => (
-            <section className="work" key={w.id} style={{ ["--bg" as string]: w.bg, ["--ink" as string]: w.ink, ["--acc" as string]: w.acc }}>
+            <section className="work" key={w.id} style={{ ["--acc" as string]: w.acc }}>
               <p className="work-name" aria-hidden>{w.name}</p>
-              <div className="work-frame">
+              <div className="work-stage">
+              <canvas className="amb" aria-hidden />
+              <div className="work-frame amb-src">
                 <video data-id={w.id} muted loop playsInline preload="none" poster={`/motion/${w.id}.webp`} aria-label={`${w.name} — ${w.len} ${w.what}`} />
+              </div>
               </div>
               <div className="work-meta">
                 <span className="mono">0{i + 1} / 0{WORK.length}</span>
@@ -242,6 +255,7 @@ export function Site() {
               <EditView id={w.id} open={edit === w.id} />
             </section>
           ))}
+          </div>
           <section className="vert" aria-labelledby="vert-h">
             <div className="vert-head">
               <p className="tag"><i />Vertical cuts · 9:16<b className="pr">Squash &amp; stretch</b></p>
@@ -345,6 +359,8 @@ export function Site() {
       </footer>
 
       <PlayheadCursor />
+      <Magnet />
+      <Ambilight />
       <div className="scrub">
         <div className="scrub-tl">
           {SECTIONS.map(([id, label]) => <a key={id} href={`#${id}`}><span>{label}</span></a>)}

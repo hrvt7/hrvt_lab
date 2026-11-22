@@ -20,6 +20,8 @@ export function Hero() {
     v.addEventListener("timeupdate", onTime);
     const tilt = (e: PointerEvent) => { const r = el.getBoundingClientRect(); frame.style.setProperty("--ry", (((e.clientX - r.left) / r.width - 0.5) * 9).toFixed(2)); frame.style.setProperty("--rx", ((0.5 - (e.clientY - r.top) / r.height) * 6).toFixed(2)); };
     if (isFinePointer() && !reduced) el.addEventListener("pointermove", tilt);
+    const otilt = (e: Event) => { const d = (e as CustomEvent).detail; frame.style.setProperty("--ry", (d.x * 10).toFixed(2)); frame.style.setProperty("--rx", (-d.y * 7).toFixed(2)); };
+    addEventListener("mo:tilt", otilt);
 
     let tl: gsap.core.Timeline | null = null, raf = 0, failT = 0;
     const film = el.querySelector<HTMLElement>(".h-film")!, fv = film.querySelector("video")!, skip = el.querySelector<HTMLButtonElement>(".intro-skip")!;
@@ -40,7 +42,7 @@ export function Hero() {
       const reveal = (t: gsap.core.Timeline, at: number) => t
         .add(() => mo.classList.add("intro-go"), at)
         .fromTo(ws, { "--wd": 0, opacity: 0 }, { "--wd": 1, opacity: 1, duration: 1.15, ease: "expo.out", stagger: 0.045 }, at + 0.1)
-        .fromTo(frame, { clipPath: "inset(0% 50% 0% 50% round 18px)" }, { clipPath: "inset(0% 0% 0% 0% round 18px)", duration: 1.2, ease: "expo.out" }, at + 0.15);
+        .fromTo(frame, { clipPath: "inset(0% 50% 0% 50% round 18px)" }, { clipPath: "inset(0% 0% 0% 0% round 18px)", duration: 1.2, ease: "expo.out", clearProps: "clipPath" }, at + 0.15);
       const toNav = (t: gsap.core.Timeline, at: number) => {
         const a = intro.getBoundingClientRect(), b = navI.getBoundingClientRect();
         t.to(intro, { x: b.left - a.left, y: b.top - a.top, scale: b.width / a.width, transformOrigin: "0 0", duration: 0.9, ease: "expo.inOut" }, at);
@@ -71,7 +73,7 @@ export function Hero() {
       const onResize = () => { if (!mo.classList.contains("intro-go")) { const q = fit(); Object.assign(intro.style, { left: `${q.left}px`, top: `${q.top}px`, width: `${q.width}px` }); } };
       addEventListener("resize", onResize);
     }); });
-    return () => { off(); cancelAnimationFrame(raf); clearTimeout(failT); tl?.kill(); io.disconnect(); v.removeEventListener("timeupdate", onTime); el.removeEventListener("pointermove", tilt); v.pause(); };
+    return () => { off(); cancelAnimationFrame(raf); clearTimeout(failT); tl?.kill(); io.disconnect(); v.removeEventListener("timeupdate", onTime); el.removeEventListener("pointermove", tilt); removeEventListener("mo:tilt", otilt); v.pause(); };
   }, []);
 
   return (
@@ -90,7 +92,7 @@ export function Hero() {
           </div>
         </div>
         <div className="h-reel">
-          <div className="h-frame"><video muted playsInline loop preload="none" poster="/motion/reel.webp" aria-label="Showreel: Orlo, Mirra and Halden product videos" /></div>
+          <div className="h-frame amb-src"><canvas className="amb" aria-hidden /><video muted playsInline loop preload="none" poster="/motion/reel.webp" aria-label="Showreel: Orlo, Mirra and Halden product videos" /></div>
           <div className="h-bar">
             {REEL.map((w, k) => <button key={w.id} type="button" onClick={(e) => { const v = e.currentTarget.closest(".h-reel")!.querySelector("video")!; v.currentTime = k * 30; v.play().catch(() => {}); }} aria-label={`Play ${w.name}`}><span>{w.name}</span><i className="mono">{w.len}</i></button>)}
             <i className="h-ph" aria-hidden />
