@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, onReady, prefersReduced } from "@/lib/gsap";
-import { Hero } from "./Hero";
+import { V6 } from "@/components/v6/V6";
 import { PlayheadCursor, UiSound } from "./Extras";
 import { EditView } from "./EditView";
 import { Calc } from "./Calc";
@@ -155,7 +155,7 @@ export function Site() {
   };
 
   return (
-    <div className="mo" ref={root} lang="en">
+    <div className="mo intro-go intro-done" ref={root} lang="en">
       <Field />
       <nav className="nav" aria-label="Main">
         <a href="#top" className="nav-logo" aria-label="HRVT — SaaS motion design"><i aria-hidden /><span>Motion</span></a>
@@ -168,7 +168,7 @@ export function Site() {
       </nav>
 
       <main>
-        <Hero />
+        <V6 bare />
         <Curve />
 
         {/* 02 — What I do: staging. One service has the stage, the others step back */}

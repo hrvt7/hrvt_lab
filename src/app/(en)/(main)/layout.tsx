@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/anybody/wdth.css";
 import "@fontsource-variable/martian-mono";
 import "./motion.css";
+import "@fontsource-variable/funnel-display";
+import "@fontsource-variable/geist-mono";
+import "@/components/v6/v6.css";
 import { Ready } from "@/components/Ready";
 import { Track } from "@/components/motion/Track";
 

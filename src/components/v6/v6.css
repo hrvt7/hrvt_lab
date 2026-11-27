@@ -15,7 +15,7 @@
 .sub6{margin:26px 0 0;max-width:34em;font-size:17px;line-height:1.5;color:rgba(241,239,233,.72)}
 .ctas6{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
 .pill6,.chat6{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px 0 6px;border-radius:99px;font-size:15px;font-weight:600}
-.pill6{background:#f1efe9;color:#0c0c0f}.chat6{background:rgba(241,239,233,.08);color:#f1efe9;border:1px solid rgba(241,239,233,.14)}
+.v6 .pill6{background:#f1efe9;color:#0c0c0f}.v6 .pill6:hover{background:#f8dd4a}.chat6{background:rgba(241,239,233,.08);color:#f1efe9;border:1px solid rgba(241,239,233,.14)}
 .pill6 i,.chat6 i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-style:normal;transition:transform .5s cubic-bezier(.16,1,.3,1)}
 .pill6 i{background:#f8dd4a}.chat6 i{background:rgba(241,239,233,.12)}
 .pill6:hover i,.chat6:hover i{transform:translateX(4px)}

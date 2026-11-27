@@ -4,18 +4,18 @@ import { EaseGlow } from "./EaseGlow";
 import { LOGO } from "@/components/motion/logo";
 import { WORK, VERT, CALL, WHATSAPP, EMAIL } from "@/components/motion/data";
 
-export function V6() {
+export function V6({ bare = false }: { bare?: boolean }) {
   const [i, setI] = useState(0), v = useRef<HTMLVideoElement>(null);
   const w = WORK[i];
   useEffect(() => { v.current?.load(); v.current?.play().catch(() => {}); }, [i]);
   const names = [...WORK.map((x) => x.name + ("concept" in x ? " (concept)" : "")), ...VERT.map((x) => x.name)];
   return (
-    <div className="v6">
+    <div className={bare ? "v6 bare6" : "v6"} id={bare ? "top" : undefined}>
       <EaseGlow />
-      <nav className="nav6" aria-label="Main">
+      {!bare && <nav className="nav6" aria-label="Main">
         <a href="/v6" className="logo6" aria-label="HRVT"><svg viewBox="0 0 492 100" aria-hidden>{LOGO.map((d, k) => <path key={k} d={d} />)}</svg></a>
         <div className="links6"><a href="#work">Work</a><a href="#how">Process</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
-      </nav>
+      </nav>}
       <header className="hero6">
         <p className="eye6"><span aria-hidden>●</span> Motion design studio for SaaS</p>
         <h1>Product videos <span>that make software</span> <span>easy to get.</span></h1>
