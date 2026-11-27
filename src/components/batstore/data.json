@@ -1,0 +1,214 @@
+[
+ {
+  "id": "blanc",
+  "name": "Blanc Slim Garbó",
+  "url": "https://batstore.hu/Blanc-Slim-GArbo",
+  "price": 8990,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "fam": "garbo",
+  "desc": "A letisztult elegancia és a modern minimalizmus találkozása. Finom kötésű, vékony anyag, slim fit szabás.",
+  "col": "#eeeeee",
+  "w": 656,
+  "h": 700
+ },
+ {
+  "id": "jet",
+  "name": "Jet Slim Garbó",
+  "url": "https://batstore.hu/Jet-Slim-Garbo",
+  "price": 8990,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "fam": "garbo",
+  "desc": "Időtálló, letisztult alapdarab. Mélyfekete szín, finom, vékony kötés, slim fit szabás.",
+  "col": "#171717",
+  "w": 603,
+  "h": 700
+ },
+ {
+  "id": "mist",
+  "name": "Mist Slim Garbó",
+  "url": "https://batstore.hu/Mist-Slim-Garbo",
+  "price": 8990,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "fam": "garbo",
+  "desc": "Világosszürke, enyhén melírozott árnyalat, finom, vékony kötés, slim fit szabás.",
+  "col": "#959597",
+  "w": 598,
+  "h": 700
+ },
+ {
+  "id": "almond",
+  "name": "Almond Slim Pulóver",
+  "url": "https://batstore.hu/Almond-Slim-Pulover",
+  "price": 8990,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "fam": "halfzip",
+  "desc": "Bézs half-zip, vékonyabb, finom kötött anyag. Önmagában és rétegezve is jól használható.",
+  "col": "#d3c8bf",
+  "w": 627,
+  "h": 700
+ },
+ {
+  "id": "quarter",
+  "name": "Quarter Zip Kötött Pulóver",
+  "url": "https://batstore.hu/spd/BBB563654-0/Quarter-Zip-Kotott-Pulover",
+  "price": 12990,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "fam": "qzip",
+  "desc": "Karakteres, bordázott kötés, fekete szín, magasított gallér rövid cipzárral.",
+  "col": "#242424",
+  "w": 518,
+  "h": 700
+ },
+ {
+  "id": "nolan",
+  "name": "Nolan Slim Garbó",
+  "url": "https://batstore.hu/Nolan-Slim-Garbo",
+  "price": 8990,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "fam": "garbo",
+  "desc": "Finom kötésű anyag, magasított, bordázott nyakrész, slim fit szabás.",
+  "col": "#181818",
+  "w": 608,
+  "h": 700
+ },
+ {
+  "id": "alden",
+  "name": "Alden Zip Pulóver",
+  "url": "https://batstore.hu/Alden-Zip-Pulover",
+  "price": 12990,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "fam": "zip",
+  "desc": "Melírozott szürke, különleges kötött textúra, magas bordázott gallér, kétirányú cipzár.",
+  "col": "#575656",
+  "w": 597,
+  "h": 700
+ },
+ {
+  "id": "mono",
+  "name": "Mono Slim Pulóver",
+  "url": "https://batstore.hu/MONO-Slim-Pulover",
+  "price": 8990,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "fam": "halfzip",
+  "desc": "Fekete half-zip, vékonyabb, finom kötött anyag. Önmagában és rétegezve is jól használható.",
+  "col": "#181717",
+  "w": 596,
+  "h": 700
+ },
+ {
+  "id": "crest",
+  "name": "Crest Slim Pulóver",
+  "url": "https://batstore.hu/Crest-Slim-Pulover",
+  "price": 8990,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "fam": "halfzip",
+  "desc": "Törtfehér half-zip, vastagabb, strukturált kötött anyag, prémium megjelenés.",
+  "col": "#f0ece8",
+  "w": 624,
+  "h": 700
+ },
+ {
+  "id": "warden",
+  "name": "Warden Bordázott Pulóver",
+  "url": "https://batstore.hu/Warden-Kotott-Pulover",
+  "price": 15990,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "fam": "warden",
+  "desc": "A klasszikus kapucnis felső elegánsabb, vastag bordázott kötésű változata, teljes cipzárral.",
+  "col": "#242424",
+  "w": 610,
+  "h": 700
+ },
+ {
+  "id": "sterling",
+  "name": "Sterling Zip Pulóver",
+  "url": "https://batstore.hu/STERLING-Zip-Pulover",
+  "price": 8990,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "fam": "zip",
+  "desc": "Letisztult fehér, minimalista kötött felső, slim szabás, magasított gallér rövid cipzárral.",
+  "col": "#e3e1df",
+  "w": 700,
+  "h": 663
+ },
+ {
+  "id": "ash",
+  "name": "Ash Slim Garbó",
+  "url": "https://batstore.hu/spd/384545-0/Ash-Slim-Garbo",
+  "price": 8990,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "fam": "garbo",
+  "desc": "Mély fekete, elöl végigfutó strukturált kötésminta, slim fit szabás.",
+  "col": "#1d1d1d",
+  "w": 636,
+  "h": 700
+ }
+]
