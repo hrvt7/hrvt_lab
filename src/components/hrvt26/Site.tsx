@@ -128,7 +128,7 @@ function hl(code: string) {
 }
 function CodeTabs({ t }: { t: L }) {
   const [a, setA] = useState(0); const [ref, on] = useIn<HTMLDivElement>(0.3);
-  const icons = ["#ff5a1f", "#9c9af2", "#e888f8", "#afec73"];
+  const icons = ["var(--or)", "#9c9af2", "#e888f8", "#afec73"];
   const code = t.tabs[a][2];
   const [n, setN] = useState(0);
   useEffect(() => { if (!on) return; setN(0); let i = 0; const id = setInterval(() => { i += 6; setN(i); if (i >= code.length) clearInterval(id); }, 16); return () => clearInterval(id); }, [a, on, code]);
@@ -146,11 +146,11 @@ function CodeTabs({ t }: { t: L }) {
 /* Szolgáltatás-ábrák: dobozos folyamatrajzok, rajtuk futó jellel */
 function Diagram({ kind, on }: { kind: string; on: boolean }) {
   const B = ({ x, y, w = 70, t, c = "#3a3d44" }: { x: number; y: number; w?: number; t: string; c?: string }) => (<g><rect x={x} y={y} width={w} height={22} rx={2} fill="#111216" stroke={c} /><text x={x + w / 2} y={y + 14.5} textAnchor="middle">{t}</text></g>);
-  const P = ({ d, c = "#3a3d44", pulse = false, dur = 2 }: { d: string; c?: string; pulse?: boolean; dur?: number }) => (<g><path d={d} stroke={c} fill="none" />{pulse && on && <circle r="2.6" fill="#ff5a1f"><animateMotion dur={`${dur}s`} repeatCount="indefinite" path={d} /></circle>}</g>);
+  const P = ({ d, c = "#3a3d44", pulse = false, dur = 2 }: { d: string; c?: string; pulse?: boolean; dur?: number }) => (<g><path d={d} stroke={c} fill="none" />{pulse && on && <circle r="2.6" fill="var(--or)"><animateMotion dur={`${dur}s`} repeatCount="indefinite" path={d} /></circle>}</g>);
   return (
     <svg className="diag" viewBox="0 0 300 120" aria-hidden>
       {kind === "agent" && <>
-        <B x={10} y={49} t="TE" c="#afec73" /><B x={115} y={49} t="AGENT" c="#ff5a1f" /><B x={220} y={49} t="ESZKÖZÖK" c="#9c9af2" />
+        <B x={10} y={49} t="TE" c="#afec73" /><B x={115} y={49} t="AGENT" c="var(--or)" /><B x={220} y={49} t="ESZKÖZÖK" c="#9c9af2" />
         <P d="M80 60 H115" pulse dur={1.6} /><P d="M185 60 H220" pulse dur={1.4} />
         <P d="M255 49 V22 H150 V49" c="#3a3d44" pulse dur={2.2} /><P d="M150 71 V98 H45 V71" c="#3a3d44" pulse dur={2.6} />
         <text x={202} y={16} className="sm">EREDMÉNY</text><text x={58} y={110} className="sm">JÓVÁHAGYÁS</text>
@@ -160,16 +160,16 @@ function Diagram({ kind, on }: { kind: string; on: boolean }) {
         <P d="M48 60 H66" pulse dur={1.2} /><P d="M126 60 H144" pulse dur={1.2} /><P d="M188 60 H196 V31 H206" pulse dur={1.4} /><P d="M196 60 V89 H206" /><P d="M266 31 H287 V49" pulse dur={1.3} />
       </>}
       {kind === "hub" && <>
-        <B x={115} y={49} t="KÖZPONT" c="#ff5a1f" /><B x={10} y={14} t="E-MAIL" /><B x={10} y={84} t="TÁBLÁZAT" /><B x={220} y={14} t="SZÁMLÁZÓ" /><B x={220} y={84} t="CRM" />
+        <B x={115} y={49} t="KÖZPONT" c="var(--or)" /><B x={10} y={14} t="E-MAIL" /><B x={10} y={84} t="TÁBLÁZAT" /><B x={220} y={14} t="SZÁMLÁZÓ" /><B x={220} y={84} t="CRM" />
         <P d="M80 25 H98 V55 H115" c="#9c9af2" pulse dur={1.8} /><P d="M80 95 H98 V65 H115" c="#9c9af2" pulse dur={2.1} /><P d="M185 55 H202 V25 H220" c="#e888f8" pulse dur={1.7} /><P d="M185 65 H202 V95 H220" c="#e888f8" pulse dur={2.3} />
       </>}
       {kind === "tool" && <>
-        <B x={10} y={49} t="ADATOK" /><B x={115} y={49} t="WEBAPP" c="#ff5a1f" />
+        <B x={10} y={49} t="ADATOK" /><B x={115} y={49} t="WEBAPP" c="var(--or)" />
         <P d="M80 60 H115" pulse dur={1.4} />
         <rect x={210} y={18} width={80} height={84} rx={2} fill="#111216" stroke="#3a3d44" />
-        {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={218 + i * 11.5} y={94 - [30, 52, 38, 64, 44, 70][i]} width={7} height={[30, 52, 38, 64, 44, 70][i]} fill="url(#hatch)" stroke="#ff5a1f" strokeWidth={0.6} className={on ? "bar on" : "bar"} style={{ animationDelay: `${i * 90}ms` }} />)}
+        {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={218 + i * 11.5} y={94 - [30, 52, 38, 64, 44, 70][i]} width={7} height={[30, 52, 38, 64, 44, 70][i]} fill="url(#hatch)" stroke="var(--or)" strokeWidth={0.6} className={on ? "bar on" : "bar"} style={{ animationDelay: `${i * 90}ms` }} />)}
         <P d="M185 60 H210" pulse dur={1.2} />
-        <defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="#ff5a1f" strokeWidth="1" /></pattern></defs>
+        <defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="var(--or)" strokeWidth="1" /></pattern></defs>
       </>}
     </svg>
   );
@@ -204,7 +204,7 @@ function Process({ t }: { t: L }) {
 
 export const LOGO = "/brand/hrvt-logo.svg";
 function Logo({ w }: { w: number }) {
-  return (<svg className="lg" viewBox={LOGO_VB} width={w} role="img" aria-label="HRVT"><path d={LOGO_D} fill="currentColor" /><rect className="cur" x={LOGO_CUR.x} y={LOGO_CUR.y} width={LOGO_CUR.w} height={LOGO_CUR.h} fill="#ff5a1f" /></svg>);
+  return (<svg className="lg" viewBox={LOGO_VB} width={w} role="img" aria-label="HRVT"><path d={LOGO_D} fill="currentColor" /><rect className="cur" x={LOGO_CUR.x} y={LOGO_CUR.y} width={LOGO_CUR.w} height={LOGO_CUR.h} fill="var(--or)" /></svg>);
 }
 export function Site({ lang = "hu" }: { lang?: Lang }) {
   useEffect(() => { const h = (e: MouseEvent) => { const a = (e.target as HTMLElement).closest<HTMLElement>("[data-track]"); if (a) (window as unknown as { va?: (...x: unknown[]) => void }).va?.("event", { name: a.dataset.track }); }; document.addEventListener("click", h); return () => document.removeEventListener("click", h); }, []);
