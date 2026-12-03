@@ -10,42 +10,6 @@ function useIn<E extends Element>(th = 0.35) {
   return [r, on] as const;
 }
 
-/* lassú, alig mozgó köd a hero mögött, a kurzor alatt finom fényfolttal */
-function Fog() {
-  const cv = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const c = cv.current!; const gl = c.getContext("webgl", { alpha: true, premultipliedAlpha: false }); if (!gl) return;
-    const fs = `precision mediump float;uniform vec2 R;uniform float t;uniform vec2 M;
-    float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
-    float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-    float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.02;a*=.5;}return v;}
-    void main(){vec2 uv=gl_FragCoord.xy/R;vec2 p=uv*vec2(R.x/R.y,1.)*2.2;
-      float f=fb(p+vec2(t*.02,-t*.015)+fb(p*1.3-t*.01));
-      float top=smoothstep(.2,1.,uv.y);float spot=1.-smoothstep(0.,.45,distance(uv*vec2(R.x/R.y,1.),M*vec2(R.x/R.y,1.)));
-      vec3 c=vec3(.09,.09,.1)*f*top*1.4+vec3(1.,.36,.13)*spot*spot*.07;
-      gl_FragColor=vec4(c,1.);}`;
-    const sh = (ty: number, s: string) => { const o = gl.createShader(ty)!; gl.shaderSource(o, s); gl.compileShader(o); return o; };
-    const pr = gl.createProgram()!; gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}")); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const uR = gl.getUniformLocation(pr, "R"), ut = gl.getUniformLocation(pr, "t"), uM = gl.getUniformLocation(pr, "M");
-    let m = [0.7, 0.6], tm = [0.7, 0.6], raf = 0, vis = true; const t0 = performance.now();
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mv = (e: PointerEvent) => { const r = c.getBoundingClientRect(); tm = [(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height]; };
-    const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; }); io.observe(c);
-    const loop = () => {
-      raf = requestAnimationFrame(loop); if (!vis) return;
-      const d = Math.min(1.5, devicePixelRatio || 1); const w = Math.round(c.clientWidth * d * 0.6), hh = Math.round(c.clientHeight * d * 0.6);
-      if (c.width !== w || c.height !== hh) { c.width = w; c.height = hh; gl.viewport(0, 0, w, hh); }
-      m = [m[0] + (tm[0] - m[0]) * 0.05, m[1] + (tm[1] - m[1]) * 0.05];
-      gl.uniform2f(uR, w, hh); gl.uniform1f(ut, reduced ? 10 : (performance.now() - t0) / 1000); gl.uniform2f(uM, m[0], m[1]); gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
-    addEventListener("pointermove", mv, { passive: true }); raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener("pointermove", mv); };
-  }, []);
-  return <canvas ref={cv} className="h-fog" aria-hidden />;
-}
-
 /* Állapotikon: kör, ami kitöltődik, majd pipává alakul (Lottie-szerű, kódból) */
 function StateIcon({ on, done }: { on: boolean; done: boolean }) {
   return (
@@ -78,49 +42,6 @@ function Draft({ t, typing, sent }: { t: L; typing: boolean; sent: boolean }) {
       <div className="dr-l"><i />{t.agentLbl}</div>
       <p>{t.mail.draft.slice(0, n)}<span className="caret" /></p>
       <div className="dr-b"><span className={`pri${sent ? " sent" : ""}`}>{sent ? `✓ ${t.sent}` : t.approve}</span><span className="sec">{t.edit}</span></div>
-    </div>
-  );
-}
-
-/* A hero termékablaka: egy levél végigmegy az állapotokon */
-function AgentApp({ t }: { t: L }) {
-  const [ref, inView] = useIn<HTMLDivElement>(0.2);
-  const [st, setSt] = useState(0);
-  useEffect(() => {
-    if (!inView) return;
-    const dur = [1600, 1600, 2400, 3600, 2600];
-    let s = 0; setSt(0); let id = 0;
-    const next = () => { id = window.setTimeout(() => { s = (s + 1) % 5; setSt(s); next(); }, dur[s]); };
-    next(); return () => clearTimeout(id);
-  }, [inView]);
-  const card = useRef<HTMLDivElement>(null);
-  const spot = (e: React.PointerEvent) => { const r = card.current!.getBoundingClientRect(); card.current!.style.setProperty("--mx", `${e.clientX - r.left}px`); card.current!.style.setProperty("--my", `${e.clientY - r.top}px`); };
-  return (
-    <div ref={ref} className="app-wrap">
-      <div ref={card} className="app" onPointerMove={spot} aria-label="HRVT agent – bemutató felület" role="img">
-        <aside className="app-side">
-          <div className="ws"><span className="wsl">H</span>HRVT Agent</div>
-          {t.side.map((s, i) => <div key={i} className={`si-row${(i === 0 && st < 2) || (i === 1 && st === 2) || (i === 2 && st === 3) || (i === 3 && st === 4) ? " act" : ""}`}><span className="dot" />{s}{i === 2 && st === 3 && <em>1</em>}</div>)}
-        </aside>
-        <div className="app-list">
-          <div className="al-h">{t.side[0]}<span>{st >= 1 ? "4" : "3"}</span></div>
-          {t.inbox.map(([f, s, tag], i) => (
-            <div key={i} className={`row${i === 0 ? " first" : ""}${i === 0 && st >= 0 ? " in" : ""}${i === 0 ? " sel" : ""}`}>
-              <StateIcon on={i === 0 && st >= 1} done={i === 0 ? st >= 3 : i > 1} />
-              <div className="rw"><b>{f}</b><span>{s}</span></div>
-              <span className={`tag${i === 0 ? (st >= 1 ? " show o" : "") : " show"}`}>{tag}</span>
-            </div>
-          ))}
-        </div>
-        <div className="app-det">
-          <div className="steps">{t.states.map((s, i) => <span key={i} className={i <= st ? "on" : ""}>{s}</span>)}</div>
-          <Letter t={t} marks={st >= 2} />
-          <div className={`fields${st >= 2 ? " on" : ""}`}>{t.mail.marks.map(([v, l], k) => <span key={k} style={{ ["--k" as string]: k }}><em>{l}</em>{v}</span>)}</div>
-          <Draft t={t} typing={st >= 3} sent={st >= 4} />
-          <div className={`inv${st >= 4 ? " on" : ""}`}><StateIcon on done />{t === T.hu ? "Számla · díjbekérő-tervezet kész" : "Invoice · draft ready"}</div>
-        </div>
-      </div>
-      <div className="floor" aria-hidden />
     </div>
   );
 }
@@ -177,17 +98,87 @@ function Try({ t, lang }: { t: L; lang: Lang }) {
   );
 }
 
-function Services({ t }: { t: L }) {
-  const [a, setA] = useState(0);
+
+/* Döntött terminál a hero mögött: az agent naplója gépelődik, görgetésre tovább fut */
+function Terminal({ lines }: { lines: readonly string[] }) {
+  const [n, setN] = useState(0); const wrap = useRef<HTMLDivElement>(null);
+  useEffect(() => { let i = 0; const id = setInterval(() => { i++; setN(i); if (i >= lines.length) clearInterval(id); }, 520); return () => clearInterval(id); }, [lines]);
+  useEffect(() => { const on = () => { const el = wrap.current; if (!el) return; el.style.setProperty("--sy", String(Math.min(1, scrollY / innerHeight))); }; addEventListener("scroll", on, { passive: true }); on(); return () => removeEventListener("scroll", on); }, []);
   return (
-    <div className="svc">
-      {t.svc.map(([h, p], i) => (
-        <button key={i} className={`svc-r${a === i ? " on" : ""}`} onMouseEnter={() => setA(i)} onFocus={() => setA(i)} onClick={() => setA(i)} aria-expanded={a === i}>
-          <span className="n">{String(i + 1).padStart(2, "0")}</span><h3>{h}</h3><p>{p}</p><span className="arr" aria-hidden>→</span>
-        </button>
-      ))}
+    <div className="term" ref={wrap} aria-hidden>
+      <div className="term-p">
+        <div className="term-bar"><i /><i /><i /><span>hrvt · agent</span></div>
+        {lines.map((l, i) => <div key={i} className={`tl${i < n ? " on" : ""}${l.startsWith("✓") ? " ok" : l.startsWith("→") ? " go" : " cmd"}`}>{i === 0 ? <><b>$</b> {l}</> : l}</div>)}
+      </div>
     </div>
   );
+}
+
+/* minimális szintaxisszínező a kódpanelhez */
+function hl(code: string) {
+  const re = /(\/\/[^\n]*)|("(?:[^"\\]|\\.)*")|\b(export|const|await|async|return|new)\b|\b(agent|claude|crm|tablazat|szamlazo|naptar|emlekezteto|naplo|ertesites|sheet|invoicing|calendar|reminder|log|notify)\b|(\.[a-zA-Zőűáéíóöú]+(?=\())|(\b\d+\b)/g;
+  const out: React.ReactNode[] = []; let last = 0, m: RegExpExecArray | null, k = 0;
+  while ((m = re.exec(code))) {
+    if (m.index > last) out.push(code.slice(last, m.index));
+    const cls = m[1] ? "c" : m[2] ? "s" : m[3] ? "k" : m[4] ? "o" : m[5] ? "f" : "n";
+    out.push(<span key={k++} className={`tk-${cls}`}>{m[0]}</span>); last = m.index + m[0].length;
+  }
+  out.push(code.slice(last)); return out;
+}
+function CodeTabs({ t }: { t: L }) {
+  const [a, setA] = useState(0); const [ref, on] = useIn<HTMLDivElement>(0.3);
+  const icons = ["#ff5a1f", "#9c9af2", "#e888f8", "#afec73"];
+  const code = t.tabs[a][2];
+  const [n, setN] = useState(0);
+  useEffect(() => { if (!on) return; setN(0); let i = 0; const id = setInterval(() => { i += 6; setN(i); if (i >= code.length) clearInterval(id); }, 16); return () => clearInterval(id); }, [a, on, code]);
+  return (
+    <div ref={ref} className="tabs">
+      <div className="tab-pills" role="tablist">{t.tabs.map(([h], i) => <button key={i} role="tab" aria-selected={a === i} className={a === i ? "on" : ""} onClick={() => setA(i)}><i style={{ background: icons[i] }} />{h}</button>)}</div>
+      <div className="tab-body">
+        <pre className="code" aria-label={t.tabs[a][0]}><code>{hl(code.slice(0, n))}<span className="caret" /></code></pre>
+        <div className="tab-t"><p>{t.tabs[a][1]}</p><small>{t.codeNote}</small></div>
+      </div>
+    </div>
+  );
+}
+
+/* Szolgáltatás-ábrák: dobozos folyamatrajzok, rajtuk futó jellel */
+function Diagram({ kind, on }: { kind: string; on: boolean }) {
+  const B = ({ x, y, w = 70, t, c = "#3a3d44" }: { x: number; y: number; w?: number; t: string; c?: string }) => (<g><rect x={x} y={y} width={w} height={22} rx={2} fill="#111216" stroke={c} /><text x={x + w / 2} y={y + 14.5} textAnchor="middle">{t}</text></g>);
+  const P = ({ d, c = "#3a3d44", pulse = false, dur = 2 }: { d: string; c?: string; pulse?: boolean; dur?: number }) => (<g><path d={d} stroke={c} fill="none" />{pulse && on && <circle r="2.6" fill="#ff5a1f"><animateMotion dur={`${dur}s`} repeatCount="indefinite" path={d} /></circle>}</g>);
+  return (
+    <svg className="diag" viewBox="0 0 300 120" aria-hidden>
+      {kind === "agent" && <>
+        <B x={10} y={49} t="TE" c="#afec73" /><B x={115} y={49} t="AGENT" c="#ff5a1f" /><B x={220} y={49} t="ESZKÖZÖK" c="#9c9af2" />
+        <P d="M80 60 H115" pulse dur={1.6} /><P d="M185 60 H220" pulse dur={1.4} />
+        <P d="M255 49 V22 H150 V49" c="#3a3d44" pulse dur={2.2} /><P d="M150 71 V98 H45 V71" c="#3a3d44" pulse dur={2.6} />
+        <text x={202} y={16} className="sm">EREDMÉNY</text><text x={58} y={110} className="sm">JÓVÁHAGYÁS</text>
+      </>}
+      {kind === "chain" && <>
+        <B x={4} y={49} w={44} t="BE" /><B x={66} y={49} w={60} t="LÉPÉS 1" c="#9c9af2" /><B x={144} y={49} w={44} t="FELT." c="#e888f8" /><B x={206} y={20} w={60} t="LÉPÉS 2" c="#9c9af2" /><B x={206} y={78} w={60} t="KÉZI" c="#3a3d44" /><B x={276} y={49} w={22} t="KI" c="#afec73" />
+        <P d="M48 60 H66" pulse dur={1.2} /><P d="M126 60 H144" pulse dur={1.2} /><P d="M188 60 H196 V31 H206" pulse dur={1.4} /><P d="M196 60 V89 H206" /><P d="M266 31 H287 V49" pulse dur={1.3} />
+      </>}
+      {kind === "hub" && <>
+        <B x={115} y={49} t="KÖZPONT" c="#ff5a1f" /><B x={10} y={14} t="E-MAIL" /><B x={10} y={84} t="TÁBLÁZAT" /><B x={220} y={14} t="SZÁMLÁZÓ" /><B x={220} y={84} t="CRM" />
+        <P d="M80 25 H98 V55 H115" c="#9c9af2" pulse dur={1.8} /><P d="M80 95 H98 V65 H115" c="#9c9af2" pulse dur={2.1} /><P d="M185 55 H202 V25 H220" c="#e888f8" pulse dur={1.7} /><P d="M185 65 H202 V95 H220" c="#e888f8" pulse dur={2.3} />
+      </>}
+      {kind === "tool" && <>
+        <B x={10} y={49} t="ADATOK" /><B x={115} y={49} t="WEBAPP" c="#ff5a1f" />
+        <P d="M80 60 H115" pulse dur={1.4} />
+        <rect x={210} y={18} width={80} height={84} rx={2} fill="#111216" stroke="#3a3d44" />
+        {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={218 + i * 11.5} y={94 - [30, 52, 38, 64, 44, 70][i]} width={7} height={[30, 52, 38, 64, 44, 70][i]} fill="url(#hatch)" stroke="#ff5a1f" strokeWidth={0.6} className={on ? "bar on" : "bar"} style={{ animationDelay: `${i * 90}ms` }} />)}
+        <P d="M185 60 H210" pulse dur={1.2} />
+        <defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="#ff5a1f" strokeWidth="1" /></pattern></defs>
+      </>}
+    </svg>
+  );
+}
+function Patterns({ t }: { t: L }) {
+  return <div className="pats">{t.pats.map(([h, p, k], i) => <Pat key={i} h={h} p={p} k={k} />)}</div>;
+}
+function Pat({ h, p, k }: { h: string; p: string; k: string }) {
+  const [ref, on] = useIn<HTMLDivElement>(0.4);
+  return (<div ref={ref} className={`pat${on ? " on" : ""}`}><Diagram kind={k} on={on} /><h3>{h}</h3><p>{p}</p></div>);
 }
 
 function Process({ t }: { t: L }) {
@@ -220,26 +211,29 @@ export function Site() {
   const WA = `https://wa.me/${PHONE_TEL.replace("+", "")}?text=${encodeURIComponent(lang === "hu" ? "Szia Ádám, automatizálásról beszélnék." : "Hi Ádám, I’d like to talk about automation.")}`;
   return (
     <div className="x">
+      <div className="frame" aria-hidden />
       <header className="nav">
         <a href="#top" className="logo"><img src="/kabel/logo-dark.svg" alt="HRVT" width={96} height={42} /></a>
         <nav aria-label={lang === "hu" ? "Fő navigáció" : "Main navigation"}>
-          <a href="#ut">{t.nav[0]}</a><a href="#probald">{t.nav[1]}</a><a href="#szolgaltatasok">{t.nav[2]}</a><a href="#folyamat">{t.nav[3]}</a>
+          <a href="#hogyan">{t.nav[0]}</a><a href="#ut">{t.nav[1]}</a><a href="#szolgaltatasok">{t.nav[2]}</a><a href="#folyamat">{t.nav[3]}</a>
         </nav>
         <div className="lang" role="group" aria-label="Language"><button aria-pressed={lang === "hu"} onClick={() => setLang("hu")}>HU</button><button aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button></div>
-        <a className="pill" href={MAIL} data-track="email">{t.talk}</a>
+        <a className="btn sm" href={MAIL} data-track="email">{t.talk} ›</a>
       </header>
 
       <main id="top">
         <section className="hero">
-          <Fog />
-          <div className="wrap hero-t">
-            <h1>{t.h1.split(" ").map((w, i) => <span key={i} style={{ ["--i" as string]: i }}>{w} </span>)}</h1>
-            <div className="hero-r">
-              <p>{t.lead}</p>
-              <div className="ctas"><a className="btn" href={MAIL} data-track="email">{t.talk}</a><a className="ghost" href="#probald">{t.try}</a></div>
-            </div>
+          <Terminal lines={t.term} />
+          <div className="wrap hero-c">
+            <a className="pill" href="#probald"><i />{t.pill} ›</a>
+            <h1>{t.h1b[0]} <em>{t.h1b[1]}</em> {t.h1b[2]}</h1>
+            <p>{t.lead}</p>
+            <div className="ctas"><a className="btn" href={MAIL} data-track="email">{t.talk} ›</a><a className="ghost" href="#probald">{t.try}</a></div>
           </div>
-          <div className="wrap"><AgentApp t={t} /></div>
+        </section>
+
+        <section id="hogyan" className="sec band">
+          <div className="wrap"><CodeTabs t={t} /></div>
           <div className="wrap tools"><span>{t.toolsLbl}</span><ul>{t.tools.map((x) => <li key={x}>{x}</li>)}</ul></div>
         </section>
 
@@ -250,20 +244,20 @@ export function Site() {
           </div>
         </section>
 
+        <section id="szolgaltatasok" className="sec band">
+          <div className="wrap"><p className="eye">{t.patEye}</p><h2>{t.patH}</h2><Patterns t={t} /></div>
+        </section>
+
         <section id="probald" className="sec">
           <div className="wrap"><p className="eye">{t.tryEye}</p><h2>{t.tryH}</h2><p className="sub">{t.tryP}</p><Try t={t} lang={lang} /></div>
         </section>
 
-        <section id="szolgaltatasok" className="sec">
-          <div className="wrap two"><div><p className="eye">{t.svcEye}</p><h2>{t.svcH}</h2></div><Services t={t} /></div>
-        </section>
-
-        <section id="folyamat" className="sec">
+        <section id="folyamat" className="sec band">
           <div className="wrap"><p className="eye">{t.procEye}</p><h2>{t.procH}</h2><Process t={t} /></div>
         </section>
 
         <section id="kapcsolat" className="sec end">
-          <div className="wrap">
+          <div className="wrap center">
             <h2 className="big">{t.endH}</h2><p className="sub">{t.endP}</p>
             <div className="ctas"><a className="btn" href={MAIL} data-track="email">{EMAIL}</a><a className="ghost" href={WA} target="_blank" rel="noopener" data-track="whatsapp">{t.wa}</a></div>
           </div>

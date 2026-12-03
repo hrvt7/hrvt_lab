@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: { title: "HRVT – Az ismétlődő munka lefut magától.", description: D, url: "/", siteName: "HRVT", type: "website", locale: "hu_HU", alternateLocale: ["en_US"] },
   twitter: { card: "summary_large_image", title: "HRVT – AI agentek és automatizációk", description: D },
 };
-export const viewport: Viewport = { themeColor: "#09090b", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#1b1d20", colorScheme: "dark" };
 const LD = { "@context": "https://schema.org", "@type": "ProfessionalService", name: "HRVT", url: "https://hrvtmotion.com/", email: EMAIL, telephone: PHONE_TEL, sameAs: [INSTA],
   description: "AI agentek, automatizációk, integrációk és belső eszközök építése.", areaServed: ["HU", "AT", "Worldwide"], knowsLanguage: ["hu", "en"],
   address: { "@type": "PostalAddress", addressCountry: "HU" } };

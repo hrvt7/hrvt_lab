@@ -20,7 +20,25 @@ const MAIL_EN = {
 
 export const T = {
   hu: {
-    nav: ["Egy levél útja", "Próbáld ki", "Szolgáltatások", "Folyamat"],
+    term: ["hrvt agent ajanlatkeres --figyel inbox", "✓ Csatlakozva: Gmail, CRM, számlázó", "→ Új levél: Árajánlatkérés – fürdőszoba burkolás", "✓ Besorolva: ajánlatkérés · sürgős", "✓ Kinyerve: név, igény, helyszín, határidő", "✓ Válaszvázlat kész · jóváhagyásra vár", "✓ Jóváhagyva 08:14 · elküldve", "✓ Díjbekérő-tervezet kész", "✓ Felmérés a naptárban: kedd 10:00", "→ Figyelem a következő levelet…"],
+    pill: "AI agentek és automatizációk kkv-knak",
+    h1b: ["Az ismétlődő munka", "lefut", "magától."],
+    tabs: [
+      ["Ajánlatkérés", "Minden beérkező ajánlatkérést elolvas, kigyűjti a lényeget, és a te hangodon megírja a választ. Te csak jóváhagyod.", "// ajánlatkérés-agent: minden új levélre lefut\nexport const ajanlat = agent({\n  id: \"ajanlatkeres\",\n  run: async ({ level }) => {\n    const adat = await claude.kinyer(level, {\n      nev: \"szöveg\", igeny: \"szöveg\", hatarido: \"dátum\",\n    });\n    await crm.ment(adat);\n    const valasz = await claude.valaszol(adat, { arlista, hangnem });\n    return jovahagyasra(valasz); // nélküled nem megy ki\n  },\n});"],
+      ["Számlázás", "A jóváhagyott megrendelésből elkészül a díjbekérő vagy a számlatervezet, és a táblázatban is frissül minden.", "// megrendelés → díjbekérő\nexport const szamla = agent({\n  id: \"szamlazas\",\n  trigger: tablazat.ujSor(\"Rendelések\"),\n  run: async ({ sor }) => {\n    const tetelek = await claude.tetelez(sor);\n    const tervezet = await szamlazo.dijbekero(tetelek);\n    await tablazat.frissit(sor, { allapot: \"díjbekérő kész\" });\n    return jovahagyasra(tervezet);\n  },\n});"],
+      ["Időpontok", "Az időpontkérésekre szabad sávot keres a naptárban, visszaigazol, és előtte emlékeztetőt küld.", "// időpontkérés → naptár\nexport const idopont = agent({\n  id: \"idopont\",\n  run: async ({ uzenet }) => {\n    const keres = await claude.kinyer(uzenet, { nap: \"dátum\" });\n    const sav = await naptar.szabad(keres.nap);\n    await naptar.foglal(sav, keres);\n    await emlekezteto.utemez(sav, \"-24 óra\");\n    return visszaigazol(keres, sav);\n  },\n});"],
+      ["Napi riport", "Este összefoglalja a nap eseményeit: hány kérés jött, mi vár rád, és mi ment ki magától.", "// minden este 17:00-kor\nexport const riport = agent({\n  id: \"napi-riport\",\n  utemezes: \"0 17 * * 1-5\",\n  run: async () => {\n    const nap = await naplo.mai();\n    const osszefoglalo = await claude.osszefoglal(nap);\n    await ertesites.kuld(\"te\", osszefoglalo);\n  },\n});"],
+    ],
+    codeNote: "Szemléltető kód: így épülnek fel az agentek, a valós rendszer a te eszközeidre készül.",
+    patEye: "Szolgáltatások",
+    patH: "Négyféle építőelem, egy cél: kevesebb kézi munka.",
+    pats: [
+      ["AI agentek", "Önállóan olvasnak, döntenek és válaszolnak. Ahol számít, te hagyod jóvá.", "agent"],
+      ["Automatizációk", "Lépésről lépésre futó n8n- és Make-folyamatok a meglévő eszközeid között.", "chain"],
+      ["Integrációk", "Egy központ köti össze az e-mailt, a táblázatot, a számlázót és a CRM-et.", "hub"],
+      ["Belső eszközök", "Kis webappok és kimutatások a saját adataidból, a csapatod folyamatára szabva.", "tool"],
+    ],
+    nav: ["Hogyan működik", "Egy levél útja", "Szolgáltatások", "Folyamat"],
     talk: "Beszéljünk",
     eye: "AI agentek és automatizációk",
     h1: "Az ismétlődő munka lefut magától.",
@@ -69,7 +87,25 @@ export const T = {
     wa: "WhatsApp",
   },
   en: {
-    nav: ["A letter’s journey", "Try it", "Services", "Process"],
+    term: ["hrvt agent quote-requests --watch inbox", "✓ Connected: Gmail, CRM, invoicing", "→ New email: Quote request – bathroom tiling", "✓ Sorted: quote request · urgent", "✓ Extracted: name, need, location, deadline", "✓ Reply drafted · waiting for approval", "✓ Approved 08:14 · sent", "✓ Draft invoice ready", "✓ Site visit in calendar: Tue 10:00", "→ Watching for the next email…"],
+    pill: "AI agents and automations for small businesses",
+    h1b: ["Repetitive work", "runs", "on its own."],
+    tabs: [
+      ["Quote requests", "Reads every incoming quote request, pulls out what matters and drafts the reply in your voice. You just approve.", "// quote agent: runs on every new email\nexport const quote = agent({\n  id: \"quote-requests\",\n  run: async ({ email }) => {\n    const data = await claude.extract(email, {\n      name: \"string\", need: \"string\", deadline: \"date\",\n    });\n    await crm.save(data);\n    const reply = await claude.reply(data, { prices, tone });\n    return forApproval(reply); // nothing goes out without you\n  },\n});"],
+      ["Invoicing", "An approved order becomes a draft invoice, and your spreadsheet is updated too.", "// order → draft invoice\nexport const invoice = agent({\n  id: \"invoicing\",\n  trigger: sheet.newRow(\"Orders\"),\n  run: async ({ row }) => {\n    const items = await claude.itemize(row);\n    const draft = await invoicing.draft(items);\n    await sheet.update(row, { status: \"invoice drafted\" });\n    return forApproval(draft);\n  },\n});"],
+      ["Appointments", "Finds a free slot for appointment requests, confirms it and sends a reminder beforehand.", "// appointment request → calendar\nexport const booking = agent({\n  id: \"appointments\",\n  run: async ({ message }) => {\n    const req = await claude.extract(message, { day: \"date\" });\n    const slot = await calendar.free(req.day);\n    await calendar.book(slot, req);\n    await reminder.schedule(slot, \"-24h\");\n    return confirm(req, slot);\n  },\n});"],
+      ["Daily report", "In the evening it sums up the day: how many requests came in, what waits for you, what went out on its own.", "// every evening at 17:00\nexport const report = agent({\n  id: \"daily-report\",\n  schedule: \"0 17 * * 1-5\",\n  run: async () => {\n    const day = await log.today();\n    const summary = await claude.summarize(day);\n    await notify.send(\"you\", summary);\n  },\n});"],
+    ],
+    codeNote: "Illustrative code: this is how the agents are built; the real system is set up on your own tools.",
+    patEye: "Services",
+    patH: "Four building blocks, one goal: less manual work.",
+    pats: [
+      ["AI agents", "They read, decide and reply on their own. Where it matters, you approve.", "agent"],
+      ["Automations", "Step-by-step n8n and Make workflows between the tools you already use.", "chain"],
+      ["Integrations", "One hub connects email, spreadsheets, invoicing and CRM.", "hub"],
+      ["Internal tools", "Small web apps and dashboards from your own data, shaped around your team.", "tool"],
+    ],
+    nav: ["How it works", "A letter’s journey", "Services", "Process"],
     talk: "Let’s talk",
     eye: "AI agents and automations",
     h1: "Repetitive work runs on its own.",
