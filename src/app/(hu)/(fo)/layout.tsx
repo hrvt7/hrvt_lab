@@ -1,7 +1,6 @@
-import "@fontsource/schibsted-grotesk/400.css";
-import "@fontsource/schibsted-grotesk/500.css";
-import "@fontsource/jetbrains-mono/400.css";
-import "./c.css";
+import "@fontsource-variable/geist/index.css";
+import "@fontsource-variable/geist-mono/index.css";
+import "./x.css";
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return (<><style>{`html,body{background:#0f0f10}.grain{display:none}.pointer-events-none.fixed.z-\\[95\\]{display:none!important}html{scroll-behavior:smooth}`}</style>{children}</>);
+  return (<><style>{`html,body{background:#09090b}.grain{display:none}.pointer-events-none.fixed.z-\\[95\\]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:72px}`}</style>{children}</>);
 }
