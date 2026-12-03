@@ -1,44 +1,32 @@
-# HRVT — SaaS Motion Design
+# HRVT – AI agents and business automation
 
-> HRVT is a one-person motion design studio (Ádám, based in Hungary, working remotely worldwide) that makes high-end product videos for SaaS companies: 15–60 second product explainers, feature and UI animation videos, launch and announcement videos, and social/ad cutdowns.
+> HRVT is a one-person studio (Ádám, Hungary) that builds AI agents and automations for small and mid-sized businesses. The agents connect the tools a business already uses (email, spreadsheets, invoicing, CRM, webshop, n8n, Make), prepare the routine work, and the owner approves before anything goes out.
 
-## Services
-- 30–60s Product Explainer Videos
-- Feature & UI Animation Videos
-- Launch & Announcement Videos
-- Social & Ad Cutdowns (from the main video)
+## What gets built
+- AI agents: read, decide and draft replies on their own; the owner approves where it matters.
+- Automations: step-by-step n8n and Make workflows between existing tools.
+- Integrations: one hub connecting email, spreadsheets, invoicing and CRM.
+- Internal tools: small web apps and dashboards built from the business's own data.
 
-## Who it is for
-Early-stage and growth-stage SaaS companies, founders and marketing teams whose product is powerful but hard to explain in plain screenshots: complex workflows, AI features, dashboards, multi-step processes.
-
-## Pricing (USD)
-- 15-second Vertical Video (9:16): starting from $400, typically $400–800
-- 30-second Feature / Teaser Video: starting from $700, typically $700–1,200
-- 60-second Product Story Video: starting from $1,400
-- Social Cutdown Pack (3–5 shorter versions): from $300
-Final price depends on complexity, number of scenes and revision rounds. Every project starts with a clear fixed quote.
+## Typical jobs
+- Quote requests: read every incoming request, extract name, need, location and deadline, draft the reply in the owner's voice, save to the CRM.
+- Invoicing: an approved order becomes a draft invoice and the spreadsheet updates.
+- Appointments: find a free calendar slot, confirm it, send a reminder.
+- Daily report: an evening summary of requests, open items and what went out.
 
 ## Process
-1. Discovery call — product, goals, key messages
-2. Concept & script direction — structure and visual approach
-3. Design & animation — full motion design with regular check-ins
-4. Delivery — final video, social cutdowns, source files if needed
-Typical turnaround: 10–18 days depending on complexity.
-
-## Selected work
-- Orlo — 30s scheduling product video: https://hrvtmotion.com/motion/orlo.mp4
-- Mirra — 30s AI support inbox explainer: https://hrvtmotion.com/motion/mirra.mp4
-- Halden — 30s runway forecasting product video: https://hrvtmotion.com/motion/halden.mp4
-- Pace — 15s vertical (9:16) video for an AI running coach: https://hrvtmotion.com/motion/pace.mp4
-- Shelf — 15s vertical video for an inventory forecasting tool: https://hrvtmotion.com/motion/shelf.mp4
-- Stamp — 15s vertical video for an invoicing app: https://hrvtmotion.com/motion/stamp.mp4
+1. Audit – where time goes today
+2. Plan – what connects to what
+3. Build – on the business's own tools
+4. Go live – test run, with approval
+5. Care – monitoring and extending
 
 ## FAQ
-- Do you write the script? I can help refine the message and structure. Most clients come with core points, and we shape it together.
-- Can you match our existing brand? Yes. I adapt to your visual identity, colors, and tone.
-- What do I need to provide? Product access or recordings, key benefits, brand guidelines (if you have them), and any existing assets.
-- Do you offer revisions? Yes. Every package includes structured revision rounds.
-- Can you also do shorter social versions? Yes, most clients order a main video + cutdowns for LinkedIn, X, and ads.
+- Does the agent send anything without approval? No. Replies, invoices and drafts go out only after the owner approves them.
+- Do existing tools need to be replaced? No. The automation is built on the tools already in use.
+
+## Languages and area
+Hungarian and English. Hungary, Austria and remote.
 
 ## Contact
 - Email: hrvthadam.7@icloud.com
@@ -46,5 +34,5 @@ Typical turnaround: 10–18 days depending on complexity.
 - Instagram: https://www.instagram.com/hrvt.7/
 
 ## Pages
-- [SaaS Motion Design](https://hrvtmotion.com/)
-- [Photography](https://hrvtmotion.com/foto)
+- [AI agents & automation (Hungarian)](https://hrvtmotion.com/)
+- [AI agents & automation (English)](https://hrvtmotion.com/en)

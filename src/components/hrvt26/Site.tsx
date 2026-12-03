@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { LOGO_VB, LOGO_D, LOGO_CUR } from "./brand";
 import { T, EMAIL, PHONE_TEL, INSTA, type Lang } from "./copy";
 
 type L = (typeof T)["hu"];
@@ -135,7 +136,7 @@ function CodeTabs({ t }: { t: L }) {
     <div ref={ref} className="tabs">
       <div className="tab-pills" role="tablist">{t.tabs.map(([h], i) => <button key={i} role="tab" aria-selected={a === i} className={a === i ? "on" : ""} onClick={() => setA(i)}><i style={{ background: icons[i] }} />{h}</button>)}</div>
       <div className="tab-body">
-        <pre className="code" aria-label={t.tabs[a][0]}><code>{hl(code.slice(0, n))}<span className="caret" /></code></pre>
+        <pre className="code"><code>{hl(code.slice(0, n))}<span className="caret" /></code></pre>
         <div className="tab-t"><p>{t.tabs[a][1]}</p><small>{t.codeNote}</small></div>
       </div>
     </div>
@@ -201,10 +202,11 @@ function Process({ t }: { t: L }) {
   );
 }
 
-export function Site() {
-  const [lang, setLang] = useState<Lang>("hu");
-  useEffect(() => { try { const q = new URLSearchParams(location.search).get("lang"); const s = q || localStorage.getItem("hrvt-lang"); if (s === "en" || s === "hu") setLang(s); } catch {} }, []);
-  useEffect(() => { document.documentElement.lang = lang; try { localStorage.setItem("hrvt-lang", lang); } catch {} }, [lang]);
+export const LOGO = "/brand/hrvt-logo.svg";
+function Logo({ w }: { w: number }) {
+  return (<svg className="lg" viewBox={LOGO_VB} width={w} role="img" aria-label="HRVT"><path d={LOGO_D} fill="currentColor" /><rect className="cur" x={LOGO_CUR.x} y={LOGO_CUR.y} width={LOGO_CUR.w} height={LOGO_CUR.h} fill="#ff5a1f" /></svg>);
+}
+export function Site({ lang = "hu" }: { lang?: Lang }) {
   useEffect(() => { const h = (e: MouseEvent) => { const a = (e.target as HTMLElement).closest<HTMLElement>("[data-track]"); if (a) (window as unknown as { va?: (...x: unknown[]) => void }).va?.("event", { name: a.dataset.track }); }; document.addEventListener("click", h); return () => document.removeEventListener("click", h); }, []);
   const t = T[lang];
   const MAIL = `mailto:${EMAIL}?subject=${encodeURIComponent(lang === "hu" ? "AI agent / automatizálás" : "AI agent / automation")}`;
@@ -213,11 +215,11 @@ export function Site() {
     <div className="x">
       <div className="frame" aria-hidden />
       <header className="nav">
-        <a href="#top" className="logo"><img src="/kabel/logo-dark.svg" alt="HRVT" width={96} height={42} /></a>
+        <a href="#top" className="logo"><Logo w={78} /></a>
         <nav aria-label={lang === "hu" ? "Fő navigáció" : "Main navigation"}>
           <a href="#hogyan">{t.nav[0]}</a><a href="#ut">{t.nav[1]}</a><a href="#szolgaltatasok">{t.nav[2]}</a><a href="#folyamat">{t.nav[3]}</a>
         </nav>
-        <div className="lang" role="group" aria-label="Language"><button aria-pressed={lang === "hu"} onClick={() => setLang("hu")}>HU</button><button aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button></div>
+        <div className="lang" role="group" aria-label="Language"><a href="/" hrefLang="hu" lang="hu" aria-current={lang === "hu" ? "page" : undefined}>HU</a><a href="/en" hrefLang="en" lang="en" aria-current={lang === "en" ? "page" : undefined}>EN</a></div>
         <a className="btn sm" href={MAIL} data-track="email">{t.talk} ›</a>
       </header>
 
@@ -233,7 +235,7 @@ export function Site() {
         </section>
 
         <section id="hogyan" className="sec band">
-          <div className="wrap"><CodeTabs t={t} /></div>
+          <div className="wrap"><p className="eye">{t.hogyEye}</p><h2 className="mb">{t.hogyH}</h2><CodeTabs t={t} /></div>
           <div className="wrap tools"><span>{t.toolsLbl}</span><ul>{t.tools.map((x) => <li key={x}>{x}</li>)}</ul></div>
         </section>
 
@@ -256,12 +258,18 @@ export function Site() {
           <div className="wrap"><p className="eye">{t.procEye}</p><h2>{t.procH}</h2><Process t={t} /></div>
         </section>
 
+        <section id="gyik" className="sec">
+          <div className="wrap"><p className="eye">{t.faqEye}</p><h2>{t.faqH}</h2>
+            <dl className="faq">{t.faq.map(([q, a], i) => <div key={i} className="faq-r"><dt><span aria-hidden>?</span>{q}</dt><dd><span aria-hidden>→</span>{a}</dd></div>)}</dl>
+          </div>
+        </section>
+
         <section id="kapcsolat" className="sec end">
           <div className="wrap center">
             <h2 className="big">{t.endH}</h2><p className="sub">{t.endP}</p>
             <div className="ctas"><a className="btn" href={MAIL} data-track="email">{EMAIL}</a><a className="ghost" href={WA} target="_blank" rel="noopener" data-track="whatsapp">{t.wa}</a></div>
           </div>
-          <footer className="wrap foot"><img src="/kabel/logo-dark.svg" alt="HRVT" width={76} height={33} /><a href={INSTA} target="_blank" rel="noopener">Instagram @hrvt.7</a><span>© 2026 HRVT</span></footer>
+          <footer className="wrap foot"><Logo w={64} /><a href={INSTA} target="_blank" rel="noopener">Instagram @hrvt.7</a><span>© 2026 HRVT</span></footer>
         </section>
       </main>
     </div>
