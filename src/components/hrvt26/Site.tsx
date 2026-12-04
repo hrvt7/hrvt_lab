@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { LOGO_VB, LOGO_D, LOGO_CUR } from "./brand";
+import { Field } from "./Field";
 import { T, EMAIL, PHONE_TEL, INSTA, type Lang } from "./copy";
 
 type L = (typeof T)["hu"];
@@ -161,12 +162,18 @@ function Level({ t, k, set }: { t: L; k: number; set: (k: number) => void }) {
   );
 }
 function Levels({ t }: { t: L }) {
-  const [a, setA] = useState(0);
+  const [a, setA] = useState(0); const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let raf = 0;
+    const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const el = box.current; if (!el) return; const r = el.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (innerHeight * 0.45 - r.top) / Math.max(1, r.height - innerHeight * 0.5))); el.style.setProperty("--lp", p.toFixed(4)); }); };
+    addEventListener("scroll", on, { passive: true }); addEventListener("resize", on); on();
+    return () => { cancelAnimationFrame(raf); removeEventListener("scroll", on); removeEventListener("resize", on); };
+  }, []);
   return (
-    <div className="lvls">
+    <div className="lvls" ref={box}>
       <aside className="stair" aria-hidden>
         {t.lvls.map((l, i) => <a key={i} href={`#${l.id}`} tabIndex={-1} className={a === i ? "on" : ""}><span>{l.n}</span>{l.h}</a>)}
-        <i className="stair-cur" style={{ ["--a" as string]: a }} />
+        <i className="stair-cur" />
       </aside>
       <div className="lv-list">{t.lvls.map((_, i) => <Level key={i} t={t} k={i} set={setA} />)}</div>
     </div>
@@ -208,7 +215,7 @@ function Switch({ t }: { t: L }) {
         <i className={code ? "r" : ""} aria-hidden />
       </div>
       <p className="sw-sum">{t.swSum}</p>
-      <div className="sw-runs" key={n}>
+      <div className={`sw-runs${code ? "" : " ai"}`} key={n}>
         {t.swRuns.map((r, i) => <div key={i} className={`sw-r${!code && i > 0 ? " diff" : ""}`} style={{ ["--i" as string]: i }}><span>{r}</span><b>{code ? t.swCode : t.swAi[i]}</b></div>)}
       </div>
       <div className={`sw-ap${code ? " on" : ""}`}><i className="blk" aria-hidden /><span>{t.swApprove}</span></div>
@@ -220,10 +227,28 @@ function Switch({ t }: { t: L }) {
 function Ints({ t }: { t: L }) {
   const it = t.ints as unknown as [string, string][];
   const [h, setH] = useState(-1);
+  const row = useRef<HTMLDivElement>(null); const tr = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const el = tr.current, rw = row.current; if (!el || !rw) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { rw.classList.add("still"); return; }
+    let x = 0, v = 0, sk = 0, last = scrollY, raf = 0, vis = false, hover = false;
+    const onScroll = () => { const dy = scrollY - last; last = scrollY; v = Math.max(-60, Math.min(60, v + dy * 0.35)); };
+    const loop = () => {
+      v *= 0.92; const speed = (hover ? 0 : 0.45) + Math.abs(v) * 0.12; x -= speed;
+      const half = el.scrollWidth / 2; if (-x >= half) x += half;
+      sk += ((hover ? 0 : Math.max(-5, Math.min(5, v * 0.12))) - sk) * 0.1;
+      el.style.transform = `translate3d(${x.toFixed(2)}px,0,0) skewX(${(-sk).toFixed(2)}deg)`;
+      if (vis) raf = requestAnimationFrame(loop);
+    };
+    const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(loop); });
+    const en = () => { hover = true; }, lv = () => { hover = false; };
+    io.observe(rw); addEventListener("scroll", onScroll, { passive: true }); rw.addEventListener("pointerenter", en); rw.addEventListener("pointerleave", lv); rw.addEventListener("focusin", en); rw.addEventListener("focusout", lv);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener("scroll", onScroll); rw.removeEventListener("pointerenter", en); rw.removeEventListener("pointerleave", lv); rw.removeEventListener("focusin", en); rw.removeEventListener("focusout", lv); };
+  }, []);
   return (
     <div className="ints">
-      <div className="int-row">
-        <ul className="int-track">{[...it, ...it].map(([n], i) => <li key={i} aria-hidden={i >= it.length || undefined}><button tabIndex={i >= it.length ? -1 : 0} onMouseEnter={() => setH(i % it.length)} onFocus={() => setH(i % it.length)} onClick={() => setH(i % it.length)} className={h === i % it.length ? "on" : ""}>{n}</button></li>)}</ul>
+      <div className="int-row" ref={row}>
+        <ul className="int-track" ref={tr}>{[...it, ...it].map(([n], i) => <li key={i} aria-hidden={i >= it.length || undefined}><button tabIndex={i >= it.length ? -1 : 0} onMouseEnter={() => setH(i % it.length)} onFocus={() => setH(i % it.length)} onClick={() => setH(i % it.length)} className={h === i % it.length ? "on" : ""}>{n}</button></li>)}</ul>
       </div>
       <p className="int-d" aria-live="polite">{h < 0 ? <span className="muted">{t.intHint}</span> : <><b>{it[h][0]}</b><span>→ {it[h][1]}</span></>}</p>
     </div>
@@ -297,6 +322,17 @@ function EndForm({ t }: { t: L }) {
 export function Site({ lang = "hu" }: { lang?: Lang }) {
   const t = T[lang] as L;
   const [sec, setSec] = useState(""); const [scrolled, setScrolled] = useState(false); const [form, setForm] = useState(false);
+  const root = useRef<HTMLDivElement>(null); const heroP = useRef<HTMLDivElement>(null); const endP = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = root.current; if (!el) return; let raf = 0;
+    const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const H = document.documentElement.scrollHeight; const prog = Math.min(1, scrollY / Math.max(1, H - innerHeight)); const fr = Math.min(1, (scrollY + innerHeight * (0.82 + 0.18 * prog)) / el.offsetHeight); el.style.setProperty("--prog", prog.toFixed(4)); el.style.setProperty("--fr", fr.toFixed(4)); }); };
+    addEventListener("scroll", on, { passive: true }); addEventListener("resize", on); on();
+    const hs = [...el.querySelectorAll<HTMLElement>("h2")]; hs.forEach((h) => h.classList.add("wipe"));
+    const lines = [...el.querySelectorAll<HTMLElement>(".sec, .hero")];
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add(e.target.tagName === "H2" ? "in" : "drawn"); io.unobserve(e.target); } }), { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
+    hs.forEach((h) => io.observe(h)); lines.forEach((l) => io.observe(l));
+    return () => { cancelAnimationFrame(raf); removeEventListener("scroll", on); removeEventListener("resize", on); io.disconnect(); };
+  }, []);
   useEffect(() => { const h = (e: MouseEvent) => { const a = (e.target as HTMLElement).closest<HTMLElement>("[data-track]"); if (a) track(a.dataset.track!); }; document.addEventListener("click", h); return () => document.removeEventListener("click", h); }, []);
   useEffect(() => { const on = () => setScrolled(scrollY > 8); addEventListener("scroll", on, { passive: true }); on(); return () => removeEventListener("scroll", on); }, []);
   useEffect(() => {
@@ -307,8 +343,9 @@ export function Site({ lang = "hu" }: { lang?: Lang }) {
   const WA = `https://wa.me/${PHONE_TEL.replace("+", "")}?text=${encodeURIComponent(lang === "hu" ? "Szia Ádám, az ingyenes felmérésről írnék." : "Hi Ádám, I’m writing about the free audit.")}`;
   const openForm = () => { setForm(true); setTimeout(() => document.querySelector<HTMLInputElement>(".ef input")?.focus(), 60); };
   return (
-    <div className="x">
-      <div className="frame" aria-hidden />
+    <div className="x" ref={root}>
+      <div className="frame" aria-hidden><i className="fl l" /><i className="fl r" /><b className="ft l" /><b className="ft r" /></div>
+      <div className="grain2" aria-hidden />
       <header className={`nav${scrolled ? " sc" : ""}`}>
         <a href="#top" className="logo"><Logo w={78} /></a>
         <nav aria-label={lang === "hu" ? "Fő navigáció" : "Main navigation"}>
@@ -320,6 +357,7 @@ export function Site({ lang = "hu" }: { lang?: Lang }) {
 
       <main id="top">
         <section className="hero">
+          <Field target={heroP} />
           <div className="wrap hero-g">
             <div className="hero-c">
               <p className="eye mono">{t.eyebrow}</p>
@@ -327,7 +365,7 @@ export function Site({ lang = "hu" }: { lang?: Lang }) {
               <p className="lead">{t.lead}</p>
               <div className="ctas"><a className="btn" href="#kapcsolat" data-track="hero_audit">{t.cta} ›</a><a className="ghost" href="#munkak">{t.cta2}</a></div>
             </div>
-            <RunPanel t={t} />
+            <div ref={heroP} className="pw"><RunPanel t={t} /></div>
           </div>
         </section>
 
@@ -365,10 +403,11 @@ export function Site({ lang = "hu" }: { lang?: Lang }) {
         </section>
 
         <section id="kapcsolat" className="sec end" aria-labelledby="end-h">
+          <div className="end-f"><Field target={endP} /></div>
           <div className="wrap end-g">
             <div><h2 id="end-h" className="big">{t.endH}</h2><p className="sub">{t.endP}</p>
               <div className="ctas"><button className="btn" onClick={openForm} data-track="end_audit">{t.cta} ›</button><a className="ghost" href={WA} target="_blank" rel="noopener" data-track="whatsapp">{t.wa}</a></div></div>
-            {form ? <EndForm t={t} /> : <RunPanel t={t} end onYours={openForm} />}
+            <div ref={endP} className="pw">{form ? <EndForm t={t} /> : <RunPanel t={t} end onYours={openForm} />}</div>
           </div>
           <footer className="wrap foot">
             <Logo w={64} /><span>{t.foot}</span>
