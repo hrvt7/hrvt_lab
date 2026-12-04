@@ -1,29 +1,32 @@
-# HRVT – AI agents and business automation
+# HRVT – AI agents, automations and data systems
 
-> HRVT is a one-person studio (Ádám, Hungary) that builds AI agents and automations for small and mid-sized businesses. The agents connect the tools a business already uses (email, spreadsheets, invoicing, CRM, webshop, n8n, Make), prepare the routine work, and the owner approves before anything goes out.
+> HRVT is a studio run by Ádám (Hungary) that builds AI systems for businesses of any size, on top of the tools they already use. It takes over repetitive work and finds the errors between systems. Nothing needs to be replaced, every important step is approved by a person, and every number is traceable.
 
-## What gets built
-- AI agents: read, decide and draft replies on their own; the owner approves where it matters.
-- Automations: step-by-step n8n and Make workflows between existing tools.
-- Integrations: one hub connecting email, spreadsheets, invoicing and CRM.
-- Internal tools: small web apps and dashboards built from the business's own data.
+## Three levels
+- AI agents: read incoming emails and documents, recognise what they are, extract the data, draft replies, book appointments. Nothing is sent without approval. Examples: quote requests, scheduling, order intake, reading invoices, delivery notes and CMRs.
+- Automations and integrations: connect the programs a business uses (webshop → invoicing → accounting, daily export → report, form → CRM → email) through APIs, or through scheduled file exports where there is no API. n8n and Make workflows, Python scripts.
+- Data systems: a data layer above several systems that compares them and shows, line by line in euros with the source record, what gets lost (unbilled work, duplicate invoices, negative-margin jobs). Also management assistants answering from the company's own data.
 
-## Typical jobs
-- Quote requests: read every incoming request, extract name, need, location and deadline, draft the reply in the owner's voice, save to the CRM.
-- Invoicing: an approved order becomes a draft invoice and the spreadsheet updates.
-- Appointments: find a free calendar slot, confirm it, send a reminder.
-- Daily report: an evening summary of requests, open items and what went out.
+## Typical systems
+Quote request agent, document extraction, reconciliation, order workflow, management report, lead handling.
+
+## Principle
+AI reads, extracts, explains and investigates. Every amount is calculated by deterministic code. Every outgoing email, booking or credit note is approved by a person. Every step is logged and traceable.
+
+## Technology
+Python, TypeScript and SQL; language models through their APIs (Claude, OpenAI); n8n and Make; Postgres / Supabase; Next.js.
+
+## Integrations
+Gmail, Outlook, Számlázz.hu, Billingo, NAV Online Számla, Excel / CSV, Google Sheets, webshops, freight and warehouse software exports, REST APIs and webhooks.
 
 ## Process
-1. Audit – where time goes today
-2. Plan – what connects to what
-3. Build – on the business's own tools
-4. Go live – test run, with approval
-5. Care – monitoring and extending
+1. Audit – free, 45 minutes: what can and cannot be automated
+2. Prototype on the client's own data – 1–2 weeks
+3. Go live with approval – step by step
+4. Care – monthly report
 
-## FAQ
-- Does the agent send anything without approval? No. Replies, invoices and drafts go out only after the owner approves them.
-- Do existing tools need to be replaced? No. The automation is built on the tools already in use.
+## Pricing model
+The audit is free. Agents and automations are fixed-price projects. Data systems start with a prototype. After go-live a monthly fee covers running and monitoring.
 
 ## Languages and area
 Hungarian and English. Hungary, Austria and remote.
@@ -34,5 +37,5 @@ Hungarian and English. Hungary, Austria and remote.
 - Instagram: https://www.instagram.com/hrvt.7/
 
 ## Pages
-- [AI agents & automation (Hungarian)](https://hrvtmotion.com/)
-- [AI agents & automation (English)](https://hrvtmotion.com/en)
+- [Hungarian](https://hrvtmotion.com/)
+- [English](https://hrvtmotion.com/en)

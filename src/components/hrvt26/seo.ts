@@ -4,15 +4,15 @@ import { T, EMAIL, PHONE_TEL, INSTA, type Lang } from "./copy";
 const BASE = "https://hrvtmotion.com";
 const M = {
   hu: {
-    title: "AI agent fejlesztés és üzleti automatizálás kkv-knak | HRVT",
-    desc: "AI agenteket és automatizációkat építek kis- és középvállalkozásoknak: ajánlatkérés, számlázás, időpontok, napi riport. Összekötöm az e-mailt, a táblázatot, a számlázót és a CRM-et, te csak jóváhagyod.",
-    og: "Az ismétlődő munka lefut magától.",
+    title: "AI-agentek, automatizációk és adatrendszerek cégeknek | HRVT",
+    desc: "Az ismétlődő munkát átveszi, a rendszereid közti hibákat megtalálja. AI-agentek, automatizációk és adatrendszerek a meglévő eszközeidre építve, minden lépést te hagysz jóvá. Ingyenes felmérés.",
+    og: "Az ismétlődő munkát átveszi.",
     path: "/", locale: "hu_HU",
   },
   en: {
-    title: "AI agent development & business automation for small businesses | HRVT",
-    desc: "I build AI agents and automations for small and mid-sized businesses: quote requests, invoicing, scheduling, daily reports. Connected to your email, spreadsheets, invoicing and CRM, and you just approve.",
-    og: "Repetitive work runs on its own.",
+    title: "AI agents, automations and data systems for businesses | HRVT",
+    desc: "Takes over repetitive work and finds the errors between your systems. AI agents, automations and data systems built on the tools you already use, with your approval at every step. Free audit.",
+    og: "It takes over the repetitive work.",
     path: "/en", locale: "en_US",
   },
 };
@@ -38,7 +38,7 @@ export function jsonLd(lang: Lang) {
     image: BASE + `/og/${lang}.png`, email: EMAIL, telephone: PHONE_TEL, sameAs: [INSTA], founder: { "@type": "Person", name: "Ádám" },
     description: m.desc, areaServed: [{ "@type": "Country", name: "Hungary" }, { "@type": "Country", name: "Austria" }], knowsLanguage: ["hu", "en"],
     address: { "@type": "PostalAddress", addressCountry: "HU" },
-    hasOfferCatalog: { "@type": "OfferCatalog", name: t.patEye, itemListElement: t.pats.map(([n, d]) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: n, description: d } })) },
+    hasOfferCatalog: { "@type": "OfferCatalog", name: t.lvlEye, itemListElement: t.lvls.map((l) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: l.h, description: `${l.one} ${l.p}` } })) },
   };
   return {
     "@context": "https://schema.org",
@@ -46,7 +46,7 @@ export function jsonLd(lang: Lang) {
       org,
       { "@type": "WebSite", "@id": BASE + "/#site", url: BASE + "/", name: "HRVT", inLanguage: ["hu", "en"], publisher: { "@id": BASE + "/#hrvt" } },
       { "@type": "WebPage", "@id": url + "#page", url, name: m.title, description: m.desc, inLanguage: lang, isPartOf: { "@id": BASE + "/#site" }, about: { "@id": BASE + "/#hrvt" } },
-      { "@type": "FAQPage", "@id": url + "#faq", inLanguage: lang, mainEntity: t.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+      { "@type": "FAQPage", "@id": url + "#faq", inLanguage: lang, mainEntity: (t.faq as unknown as [string, string][]).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
     ],
   };
 }
