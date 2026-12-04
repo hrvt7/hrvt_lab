@@ -324,6 +324,11 @@ export function Site({ lang = "hu" }: { lang?: Lang }) {
   const [sec, setSec] = useState(""); const [scrolled, setScrolled] = useState(false); const [form, setForm] = useState(false);
   const root = useRef<HTMLDivElement>(null); const heroP = useRef<HTMLDivElement>(null); const endP = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    /* a közös elrendezés simított görgetése erre a jelre indul el; nélküle asztalon nem lehet görgetni */
+    const w = window as unknown as { __hrvtReady?: boolean };
+    if (!w.__hrvtReady) { w.__hrvtReady = true; dispatchEvent(new Event("hrvt:ready")); }
+  }, []);
+  useEffect(() => {
     const el = root.current; if (!el) return; let raf = 0;
     const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const H = document.documentElement.scrollHeight; const prog = Math.min(1, scrollY / Math.max(1, H - innerHeight)); const fr = Math.min(1, (scrollY + innerHeight * (0.82 + 0.18 * prog)) / el.offsetHeight); el.style.setProperty("--prog", prog.toFixed(4)); el.style.setProperty("--fr", fr.toFixed(4)); }); };
     addEventListener("scroll", on, { passive: true }); addEventListener("resize", on); on();
