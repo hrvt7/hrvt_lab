@@ -5,12 +5,12 @@ export const INSTA = "https://www.instagram.com/hrvt.7/";
 
 const MAIL_HU = {
   from: "Kovács Péter",
-  subj: "Árajánlatkérés – fürdőszoba burkolás",
+  subj: "Árajánlatkérés: fürdőszoba burkolás",
   body: ["Jó napot!", "Szeretnék árajánlatot kérni egy 40 m²-es fürdőszoba burkolására Szombathelyen.", "Jó lenne, ha a jövő hét folyamán el tudnák kezdeni.", "Üdvözlettel: Kovács Péter, +36 30 123 4567"],
 };
 const MAIL_EN = {
   from: "Peter Kovács",
-  subj: "Quote request – bathroom tiling",
+  subj: "Quote request: bathroom tiling",
   body: ["Hello,", "I’d like a quote for tiling a 40 m² bathroom in Szombathely.", "It would be great if you could start sometime next week.", "Best regards, Peter Kovács, +36 30 123 4567"],
 };
 
@@ -19,6 +19,14 @@ export const T = {
   hu: {
     nav: [["Agentek", "#agentek"], ["Automatizáció", "#automatizacio"], ["Adatrendszerek", "#adat"], ["Munkák", "#munkak"], ["Folyamat", "#folyamat"]],
     cta: "Ingyenes felmérés",
+    ctaShort: "Felmérés",
+    skip: "Ugrás a tartalomhoz",
+    logoLbl: "HRVT, az oldal teteje",
+    menuOpen: "Menü",
+    menuClose: "Menü bezárása",
+    replay: "Újrajátszás",
+    pause: "Megállítás",
+    play: "Indítás",
     eyebrow: "AI-agentek · automatizációk · adatrendszerek",
     h1: ["Az ismétlődő munkát átveszi.", "A rendszereid közti hibákat", "megtalálja."],
     lead: "AI-rendszereket építek, amik a meglévő eszközeidre épülnek: levelezés, számlázó, Excel, CRM, webshop vagy bármilyen program, aminek van exportja. Nem kell semmit lecserélned. Minden fontos lépést te hagysz jóvá, és minden szám visszakövethető.",
@@ -26,11 +34,11 @@ export const T = {
     run: "futás",
     demo: "példafutás · demóadat",
     panel: [
-      ["Ajánlatkérés", ["→ Új levél: Árajánlatkérés – fürdőszoba burkolás", "✓ típus: ajánlatkérés", "✓ név: Kovács Péter · igény: 40 m² burkolás", "✓ határidő: jövő hét · helyszín: Szombathely", "✓ válaszvázlat kész, a te áraiddal", "▌ jóváhagyásra vár"]],
+      ["Ajánlatkérés", ["→ Új levél: árajánlatkérés, fürdőszoba burkolás", "✓ típus: ajánlatkérés", "✓ név: Kovács Péter · igény: 40 m² burkolás", "✓ határidő: jövő hét · helyszín: Szombathely", "✓ válaszvázlat kész, a te áraiddal", "▌ jóváhagyásra vár"]],
       ["Számla-egyeztetés", ["→ megbízás #2207 · GPS-napló · számla #A-118", "✓ 3 forrás összefésülve, 41 tétel", "! 3,5 óra várakozás, a számlán nem szerepel", "» javasolt tétel: várakozási díj +90 €", "▌ jóváhagyásra vár"]],
       ["Napi riport", ["→ 17:00 · a nap adatai betöltve", "✓ 214 sor, 6 forrásból", "✓ összevetés az előző héttel", "» A fuvarköltség 12%-kal nőtt; 70%-a egy alvállalkozótól.", "▌ elküldve neked"]],
     ],
-    yours: ["A te céged", "Itt a te folyamatod futna.", "Írd le, mit csinálsz ma kézzel ›"],
+    yours: ["A te céged", "Itt a te folyamatod futna.", "Írd le, mit csinálsz kézzel ›"],
 
     shopEye: "A műhely",
     shopH: "Nem egy eszközt árulok. Megépítem azt, ami a te folyamatodhoz kell.",
@@ -46,9 +54,9 @@ export const T = {
     lvlH: "Három szint. Ott kezdjük, ahol a legtöbb idő vagy pénz elfolyik.",
     lvlP: "Van, akinek egy agent kell, ami megválaszolja az ajánlatkéréseket. Van, akinek az, hogy a rendszerei végre beszéljenek egymással. És van, akinek az, hogy lássa, hol veszít pénzt. A három egymásra épül, de bármelyikkel lehet kezdeni.",
     lvls: [
-      { id: "agentek", n: "01", h: "AI-agentek", one: "Elvégzi a visszatérő feladatot, te csak jóváhagyod.", p: "Az agent elolvassa a beérkező leveleket és dokumentumokat, felismeri, mi az, kinyeri az adatokat, megírja a választ, és időpontot foglal. Nem küld el semmit a jóváhagyásod nélkül.", ex: ["ajánlatkérések", "időpont-egyeztetés", "rendelésfelvétel", "számla, szállítólevél, CMR beolvasása"] },
-      { id: "automatizacio", n: "02", h: "Automatizációk és integrációk", one: "A rendszereid végre beszélnek egymással.", p: "Ami ma kézzel megy át egyik programból a másikba, azt összekötöm: a webshopot a számlázóval, a számlázót a könyveléssel, az Excelt a riporttal. Ahol van API, azon keresztül; ahol nincs, ott exportált fájlból, ütemezve.", ex: ["rendelés → számla → könyvelés", "napi export → riport", "űrlap → CRM → e-mail", "n8n- és Make-folyamatok, Python-szkriptek"] },
-      { id: "adat", n: "03", h: "Adatrendszerek", one: "Megmutatja, hol folyik el a pénz a rendszereid között.", p: "Nagyobb cégnél a megbízás az egyik rendszerben van, a teljesítés egy másikban, a számla egy harmadikban. Mindegyik igazat mond, de egyik sem látja a teljes képet. Egy adatréteget építek föléjük, ami összeveti őket, és tételesen, euróban, forrásrekorddal mutatja meg, ami elveszik.", ex: ["számla ↔ megbízás ↔ szállítólevél", "fedezet ügyfelenként és termékenként", "készlet- és göngyölegegyenleg", "vezetői asszisztens a saját adataidból"] },
+      { id: "agentek", n: "01", h: "AI-agentek", short: "Agentek", one: "Elvégzi a visszatérő feladatot, te csak jóváhagyod.", p: "Az agent elolvassa a beérkező leveleket és dokumentumokat, felismeri, mi az, kinyeri az adatokat, megírja a választ, és időpontot foglal. Nem küld el semmit a jóváhagyásod nélkül.", ex: ["ajánlatkérések", "időpont-egyeztetés", "rendelésfelvétel", "számla, szállítólevél, CMR beolvasása"] },
+      { id: "automatizacio", n: "02", h: "Automatizációk és integrációk", short: "Automatizáció", one: "A rendszereid végre beszélnek egymással.", p: "Ami ma kézzel megy át egyik programból a másikba, azt összekötöm: a webshopot a számlázóval, a számlázót a könyveléssel, az Excelt a riporttal. Ahol van API, azon keresztül; ahol nincs, ott exportált fájlból, ütemezve.", ex: ["rendelés → számla → könyvelés", "napi export → riport", "űrlap → CRM → e-mail", "n8n- és Make-folyamatok, Python-szkriptek"] },
+      { id: "adat", n: "03", h: "Adatrendszerek", short: "Adat", one: "Megmutatja, hol folyik el a pénz a rendszereid között.", p: "Nagyobb cégnél a megbízás az egyik rendszerben van, a teljesítés egy másikban, a számla egy harmadikban. Mindegyik igazat mond, de egyik sem látja a teljes képet. Egy adatréteget építek föléjük, ami összeveti őket, és tételesen, euróban, forrásrekorddal mutatja meg, ami elveszik.", ex: ["számla ↔ megbízás ↔ szállítólevél", "fedezet ügyfelenként és termékenként", "készlet- és göngyölegegyenleg", "vezetői asszisztens a saját adataidból"] },
     ],
     exLbl: "Példák",
     tryNote: "Böngészőben futó egyszerű bemutató, nem valódi AI. Az adatot nem küldi el sehova.",
@@ -129,6 +137,14 @@ export const T = {
   en: {
     nav: [["Agents", "#agentek"], ["Automation", "#automatizacio"], ["Data systems", "#adat"], ["Work", "#munkak"], ["Process", "#folyamat"]],
     cta: "Free audit",
+    ctaShort: "Audit",
+    skip: "Skip to content",
+    logoLbl: "HRVT, back to top",
+    menuOpen: "Menu",
+    menuClose: "Close menu",
+    replay: "Replay",
+    pause: "Pause",
+    play: "Play",
     eyebrow: "AI agents · automations · data systems",
     h1: ["It takes over the repetitive work.", "It finds the errors between", "your systems."],
     lead: "I build AI systems on top of the tools you already use: email, invoicing, Excel, CRM, webshop or any program that can export data. You don’t have to replace anything. You approve every important step, and every number can be traced back.",
@@ -136,7 +152,7 @@ export const T = {
     run: "run",
     demo: "sample run · demo data",
     panel: [
-      ["Quote request", ["→ New email: Quote request – bathroom tiling", "✓ type: quote request", "✓ name: Peter Kovács · need: 40 m² tiling", "✓ deadline: next week · location: Szombathely", "✓ reply drafted with your prices", "▌ waiting for your approval"]],
+      ["Quote request", ["→ New email: quote request, bathroom tiling", "✓ type: quote request", "✓ name: Peter Kovács · need: 40 m² tiling", "✓ deadline: next week · location: Szombathely", "✓ reply drafted with your prices", "▌ waiting for your approval"]],
       ["Invoice check", ["→ order #2207 · GPS log · invoice #A-118", "✓ 3 sources merged, 41 lines", "! 3.5 hours of waiting not on the invoice", "» suggested line: waiting fee +€90", "▌ waiting for your approval"]],
       ["Daily report", ["→ 17:00 · today’s data loaded", "✓ 214 rows from 6 sources", "✓ compared with last week", "» Freight cost is up 12%; 70% of it is one subcontractor.", "▌ sent to you"]],
     ],
@@ -156,9 +172,9 @@ export const T = {
     lvlH: "Three levels. We start where the most time or money leaks.",
     lvlP: "Some businesses need an agent that answers quote requests. Some need their systems to finally talk to each other. And some need to see where they lose money. The three build on each other, but you can start with any of them.",
     lvls: [
-      { id: "agentek", n: "01", h: "AI agents", one: "It does the recurring task. You just approve.", p: "The agent reads incoming emails and documents, recognises what they are, extracts the data, drafts the reply and books the appointment. It sends nothing without your approval.", ex: ["quote requests", "scheduling", "order intake", "reading invoices, delivery notes, CMRs"] },
-      { id: "automatizacio", n: "02", h: "Automations and integrations", one: "Your systems finally talk to each other.", p: "Whatever is copied by hand from one program to another today, I connect: the webshop to invoicing, invoicing to accounting, Excel to the report. Through the API where there is one; from exported files on a schedule where there isn’t.", ex: ["order → invoice → accounting", "daily export → report", "form → CRM → email", "n8n and Make workflows, Python scripts"] },
-      { id: "adat", n: "03", h: "Data systems", one: "It shows where money leaks between your systems.", p: "In a larger company the order lives in one system, the delivery in another, the invoice in a third. Each tells the truth, but none sees the whole picture. I build a data layer on top that compares them and shows what gets lost, line by line, in euros, with the source record.", ex: ["invoice ↔ order ↔ delivery note", "margin per customer and product", "stock and returnable packaging balance", "an assistant that answers from your own data"] },
+      { id: "agentek", n: "01", h: "AI agents", short: "Agents", one: "It does the recurring task. You just approve.", p: "The agent reads incoming emails and documents, recognises what they are, extracts the data, drafts the reply and books the appointment. It sends nothing without your approval.", ex: ["quote requests", "scheduling", "order intake", "reading invoices, delivery notes, CMRs"] },
+      { id: "automatizacio", n: "02", h: "Automations and integrations", short: "Automation", one: "Your systems finally talk to each other.", p: "Whatever is copied by hand from one program to another today, I connect: the webshop to invoicing, invoicing to accounting, Excel to the report. Through the API where there is one; from exported files on a schedule where there isn’t.", ex: ["order → invoice → accounting", "daily export → report", "form → CRM → email", "n8n and Make workflows, Python scripts"] },
+      { id: "adat", n: "03", h: "Data systems", short: "Data", one: "It shows where money leaks between your systems.", p: "In a larger company the order lives in one system, the delivery in another, the invoice in a third. Each tells the truth, but none sees the whole picture. I build a data layer on top that compares them and shows what gets lost, line by line, in euros, with the source record.", ex: ["invoice ↔ order ↔ delivery note", "margin per customer and product", "stock and returnable packaging balance", "an assistant that answers from your own data"] },
     ],
     exLbl: "Examples",
     tryNote: "A simple in-browser demo, not real AI. Nothing you type is sent anywhere.",

@@ -5,13 +5,13 @@ const BASE = "https://hrvtmotion.com";
 const M = {
   hu: {
     title: "AI-agentek, automatizációk és adatrendszerek cégeknek | HRVT",
-    desc: "Az ismétlődő munkát átveszi, a rendszereid közti hibákat megtalálja. AI-agentek, automatizációk és adatrendszerek a meglévő eszközeidre építve, minden lépést te hagysz jóvá. Ingyenes felmérés.",
+    desc: "Az ismétlődő munkát átveszi, a rendszereid közti hibákat megtalálja. AI-agentek, automatizációk és adatrendszerek cégeknek. Ingyenes felmérés.",
     og: "Az ismétlődő munkát átveszi.",
     path: "/", locale: "hu_HU",
   },
   en: {
     title: "AI agents, automations and data systems for businesses | HRVT",
-    desc: "Takes over repetitive work and finds the errors between your systems. AI agents, automations and data systems built on the tools you already use, with your approval at every step. Free audit.",
+    desc: "Takes over repetitive work and finds the errors between your systems. AI agents, automations and data systems for businesses. Free audit.",
     og: "It takes over the repetitive work.",
     path: "/en", locale: "en_US",
   },

@@ -33,7 +33,7 @@ function useTyped(n: number, key: unknown, on: boolean, step = 420) {
   const [k, setK] = useState(0);
   useEffect(() => {
     if (!on) return; if (reduced()) { setK(n); return; }
-    setK(0); let i = 0; const id = setInterval(() => { i++; setK(i); if (i >= n) clearInterval(id); }, step); return () => clearInterval(id);
+    setK(1); let i = 1; const id = setInterval(() => { i++; setK(i); if (i >= n) clearInterval(id); }, step); return () => clearInterval(id);
   }, [n, key, on, step]);
   return k;
 }
@@ -117,10 +117,12 @@ function Try({ t }: { t: L }) {
 /* 02 – egy tétel végigfut a vonalon */
 function Flow({ t, on }: { t: L; on: boolean }) {
   const st = t.flow as unknown as [string, string][];
-  const [s, setS] = useState(0);
-  useEffect(() => { if (!on) return; if (reduced()) { setS(st.length - 1); return; } setS(0); let i = 0; const id = setInterval(() => { i = (i + 1) % (st.length + 2); setS(Math.min(i, st.length - 1)); }, 1300); return () => clearInterval(id); }, [on, st.length]);
+  const [s, setS] = useState(0); const [n, setN] = useState(0);
+  /* egyszer fut végig, utána a kész állapoton áll meg; az újrajátszás gombbal indul újra */
+  useEffect(() => { if (!on) return; if (reduced()) { setS(st.length - 1); return; } setS(0); let i = 0; const id = setInterval(() => { i++; setS(Math.min(i, st.length - 1)); if (i >= st.length - 1) clearInterval(id); }, 1100); return () => clearInterval(id); }, [on, st.length, n]);
   return (
     <div className="flow" style={{ ["--p" as string]: s / (st.length - 1) }}>
+      <button className="fl-re" onClick={() => setN((x) => x + 1)} aria-label={t.replay}>↻</button>
       <div className="fl-line" aria-hidden><i /></div>
       {st.map(([h, d], i) => <div key={i} className={`fl-st${i <= s ? " done" : ""}${i === s ? " now" : ""}`}><span className="fl-n" aria-hidden /><b>{h}</b><small>{d}</small></div>)}
     </div>
@@ -172,7 +174,7 @@ function Levels({ t }: { t: L }) {
   return (
     <div className="lvls" ref={box}>
       <aside className="stair" aria-hidden>
-        {t.lvls.map((l, i) => <a key={i} href={`#${l.id}`} tabIndex={-1} className={a === i ? "on" : ""}><span>{l.n}</span>{l.h}</a>)}
+        {t.lvls.map((l, i) => <a key={i} href={`#${l.id}`} tabIndex={-1} className={a === i ? "on" : ""}><span>{l.n}</span><em className="st-l">{l.h}</em><em className="st-s">{l.short}</em></a>)}
         <i className="stair-cur" />
       </aside>
       <div className="lv-list">{t.lvls.map((_, i) => <Level key={i} t={t} k={i} set={setA} />)}</div>
@@ -197,7 +199,7 @@ function Works({ t }: { t: L }) {
         <h3>{ws[a][1]}</h3>
         <dl className="w-ps"><div><dt>{t.workProb}</dt><dd>{ws[a][2]}</dd></div><div><dt>{t.workSol}</dt><dd>{ws[a][3]}</dd></div></dl>
         <div className="w-log" aria-live="polite">{ws[a][4].map((l, i) => <LogLine key={`${a}-${n}-${i}`} l={l} on={i < k} i={i} />)}</div>
-        <div className="w-foot"><button className="ghost sm" onClick={() => setN((x) => x + 1)}>↻ {t.workRun}</button><span>{t.demo}</span></div>
+        <div className="w-foot"><button className="ghost sm" onClick={() => setN((x) => x + 1)}><span aria-hidden>↻</span> {t.workRun}</button><span>{t.demo}</span></div>
       </div>
     </div>
   );
@@ -226,7 +228,7 @@ function Switch({ t }: { t: L }) {
 /* Integrációk: sodródó sor, rámutatásra egy mondat */
 function Ints({ t }: { t: L }) {
   const it = t.ints as unknown as [string, string][];
-  const [h, setH] = useState(-1);
+  const [h, setH] = useState(-1); const [paused, setPaused] = useState(false); const pz = useRef(false);
   const row = useRef<HTMLDivElement>(null); const tr = useRef<HTMLUListElement>(null);
   useEffect(() => {
     const el = tr.current, rw = row.current; if (!el || !rw) return;
@@ -234,9 +236,9 @@ function Ints({ t }: { t: L }) {
     let x = 0, v = 0, sk = 0, last = scrollY, raf = 0, vis = false, hover = false;
     const onScroll = () => { const dy = scrollY - last; last = scrollY; v = Math.max(-60, Math.min(60, v + dy * 0.35)); };
     const loop = () => {
-      v *= 0.92; const speed = (hover ? 0 : 0.45) + Math.abs(v) * 0.12; x -= speed;
+      v *= 0.92; const stop = hover || pz.current; const speed = stop ? 0 : 0.45 + Math.abs(v) * 0.12; x -= speed;
       const half = el.scrollWidth / 2; if (-x >= half) x += half;
-      sk += ((hover ? 0 : Math.max(-5, Math.min(5, v * 0.12))) - sk) * 0.1;
+      sk += ((stop ? 0 : Math.max(-5, Math.min(5, v * 0.12))) - sk) * 0.1;
       el.style.transform = `translate3d(${x.toFixed(2)}px,0,0) skewX(${(-sk).toFixed(2)}deg)`;
       if (vis) raf = requestAnimationFrame(loop);
     };
@@ -250,6 +252,7 @@ function Ints({ t }: { t: L }) {
       <div className="int-row" ref={row}>
         <ul className="int-track" ref={tr}>{[...it, ...it].map(([n], i) => <li key={i} aria-hidden={i >= it.length || undefined}><button tabIndex={i >= it.length ? -1 : 0} onMouseEnter={() => setH(i % it.length)} onFocus={() => setH(i % it.length)} onClick={() => setH(i % it.length)} className={h === i % it.length ? "on" : ""}>{n}</button></li>)}</ul>
       </div>
+      <button className="int-pz" aria-pressed={paused} onClick={() => { pz.current = !pz.current; setPaused(pz.current); }}>{paused ? t.play : t.pause}</button>
       <p className="int-d" aria-live="polite">{h < 0 ? <span className="muted">{t.intHint}</span> : <><b>{it[h][0]}</b><span>→ {it[h][1]}</span></>}</p>
     </div>
   );
@@ -321,13 +324,9 @@ function EndForm({ t }: { t: L }) {
 
 export function Site({ lang = "hu" }: { lang?: Lang }) {
   const t = T[lang] as L;
-  const [sec, setSec] = useState(""); const [scrolled, setScrolled] = useState(false); const [form, setForm] = useState(false);
+  const [sec, setSec] = useState(""); const [scrolled, setScrolled] = useState(false); const [form, setForm] = useState(false); const [menu, setMenu] = useState(false);
+  useEffect(() => { if (!menu) return; const k = (e: KeyboardEvent) => { if (e.key === "Escape") setMenu(false); }; addEventListener("keydown", k); document.documentElement.classList.add("menu-open"); return () => { removeEventListener("keydown", k); document.documentElement.classList.remove("menu-open"); }; }, [menu]);
   const root = useRef<HTMLDivElement>(null); const heroP = useRef<HTMLDivElement>(null); const endP = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    /* a közös elrendezés simított görgetése erre a jelre indul el; nélküle asztalon nem lehet görgetni */
-    const w = window as unknown as { __hrvtReady?: boolean };
-    if (!w.__hrvtReady) { w.__hrvtReady = true; dispatchEvent(new Event("hrvt:ready")); }
-  }, []);
   useEffect(() => {
     const el = root.current; if (!el) return; let raf = 0;
     const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const H = document.documentElement.scrollHeight; const prog = Math.min(1, scrollY / Math.max(1, H - innerHeight)); const fr = Math.min(1, (scrollY + innerHeight * (0.82 + 0.18 * prog)) / el.offsetHeight); el.style.setProperty("--prog", prog.toFixed(4)); el.style.setProperty("--fr", fr.toFixed(4)); }); };
@@ -351,14 +350,20 @@ export function Site({ lang = "hu" }: { lang?: Lang }) {
     <div className="x" ref={root}>
       <div className="frame" aria-hidden><i className="fl l" /><i className="fl r" /><b className="ft l" /><b className="ft r" /></div>
       <div className="grain2" aria-hidden />
-      <header className={`nav${scrolled ? " sc" : ""}`}>
-        <a href="#top" className="logo"><Logo w={78} /></a>
+      <a className="skip" href="#top">{t.skip}</a>
+      <header className={`nav${scrolled || menu ? " sc" : ""}`}>
+        <a href="#top" className="logo" aria-label={t.logoLbl}><Logo w={78} /></a>
         <nav aria-label={lang === "hu" ? "Fő navigáció" : "Main navigation"}>
           {t.nav.map(([l, h]) => <a key={h} href={h} className={sec === h.slice(1) ? "on" : ""} aria-current={sec === h.slice(1) ? "true" : undefined}><i className="blk" aria-hidden />{l}</a>)}
         </nav>
         <div className="lang" role="group" aria-label="Language"><a href="/" hrefLang="hu" lang="hu" aria-current={lang === "hu" ? "page" : undefined}>HU</a><a href="/en" hrefLang="en" lang="en" aria-current={lang === "en" ? "page" : undefined}>EN</a></div>
-        <a className="btn sm" href="#kapcsolat" data-track="nav_audit">{t.cta} ›</a>
+        <a className="btn sm" href="#kapcsolat" data-track="nav_audit"><span className="cta-l">{t.cta}</span><span className="cta-s">{t.ctaShort}</span> ›</a>
+        <button className="menu-t" aria-expanded={menu} aria-controls="m-menu" onClick={() => setMenu((x) => !x)}><span aria-hidden className="mt-ic"><i /><i /></span><span className="sr-only">{menu ? t.menuClose : t.menuOpen}</span></button>
       </header>
+      <div id="m-menu" className={`m-menu${menu ? " open" : ""}`} hidden={!menu}>
+        <nav aria-label={t.menuOpen}>{t.nav.map(([l, h], i) => <a key={h} href={h} onClick={() => setMenu(false)} style={{ ["--i" as string]: i }}><span className="mono">{String(i + 1).padStart(2, "0")}</span>{l}</a>)}</nav>
+        <a className="btn" href="#kapcsolat" onClick={() => setMenu(false)}>{t.cta} ›</a>
+      </div>
 
       <main id="top">
         <section className="hero">

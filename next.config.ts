@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
   reactStrictMode: true,
+  // A metaadat ne streamelve érkezzen: így a 404 és minden oldal tartalma benne van az első HTML-ben.
+  htmlLimitedBots: /.*/,
+  experimental: { globalNotFound: true },
   images: { formats: ["image/avif", "image/webp"] },
   // Static concept sites exported into /public/<name>/ (e.g. the Zolla Kertkultúra redesign).
   async rewrites() {
